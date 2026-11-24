@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, Calendar, Phone, Clock, MessageSquare, Check, Sparkles } from 'lucide-react';
 import { Lead, PipelineStage } from '../types/lead';
-import { getTodayDateString, offsetDateString, formatWhatsAppUrl, openWhatsApp } from '../utils/dateUtils';
+import { getTodayDateString, offsetDateString, formatWhatsAppUrl, getWhatsAppLinkProps } from '../utils/dateUtils';
 
 interface ScheduleCallModalProps {
   isOpen: boolean;
@@ -105,8 +105,7 @@ export const ScheduleCallModal: React.FC<ScheduleCallModalProps> = ({
             </a>
             <a
               href={waUrl}
-              target={typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent) ? undefined : "_blank"}
-              rel={typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent) ? undefined : "noopener noreferrer"}
+              {...getWhatsAppLinkProps()}
               className="px-2 py-1 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 rounded-lg border border-emerald-500/30 transition-colors flex items-center gap-1 text-xs cursor-pointer"
               title="Chat on WhatsApp Business"
             >

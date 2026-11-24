@@ -365,39 +365,92 @@ export function normalizePhoneNumber(phoneNumber: string): string {
 }
 
 /**
- * Formats a direct WhatsApp or WhatsApp Business link.
- * Targets WhatsApp Business (com.whatsapp.w4b on Android, whatsapp-business:// on iOS, api.whatsapp.com on desktop).
+ * Detects Android devices reliably, including when "Desktop site" mode is enabled
+ * in Android Chrome/Edge/Brave (where UA reports X11; Linux x86_64 but touch/userAgentData indicates Android).
+ */
+export function isAndroidDevice(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  const ua = navigator.userAgent || '';
+  if (/Android/i.test(ua)) return true;
+
+  const uaDataPlatform = (navigator as Navigator & { userAgentData?: { platform?: string } })
+    .userAgentData?.platform;
+  if (uaDataPlatform && /Android/i.test(uaDataPlatform)) return true;
+
+  // Android Chrome in "Desktop site" mode reports Linux with multi-touch support
+  if (/Linux/i.test(ua) && !/CrOS/i.test(ua) && (navigator.maxTouchPoints || 0) > 0) {
+    return true;
+  }
+
+  return false;
+}
+
+/**
+ * Detects iOS / iPadOS devices reliably, including iPadOS & iOS Safari Desktop Mode.
+ */
+export function isIOSDevice(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  const ua = navigator.userAgent || '';
+  if (/iPhone|iPad|iPod/i.test(ua)) return true;
+
+  // iPadOS / iOS Safari with "Request Desktop Website" reports Macintosh with multi-touch
+  if (/Macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1) {
+    return true;
+  }
+
+  return false;
+}
+
+/**
+ * Returns proper <a> link attributes for WhatsApp Business links.
+ * Mobile deep links (Android intent:// and iOS whatsapp-smb://) must NOT use target="_blank".
+ */
+export function getWhatsAppLinkProps(): { target?: string; rel?: string } {
+  if (isAndroidDevice() || isIOSDevice()) {
+    // If running inside an iframe on mobile, target _top so the OS intent/scheme is allowed
+    try {
+      if (typeof window !== 'undefined' && window.self !== window.top) {
+        return { target: '_top' };
+      }
+    } catch {
+      return { target: '_top' };
+    }
+    return {};
+  }
+
+  return {
+    target: '_blank',
+    rel: 'noopener noreferrer',
+  };
+}
+
+/**
+ * Formats a direct WhatsApp Business link (no pre-filled message).
+ * - Android: Explicit package-targeted Intent URI for com.whatsapp.w4b (WhatsApp Business)
+ * - iOS: whatsapp-smb:// URL scheme for WhatsApp Business (net.whatsapp.WhatsAppSMB)
+ * - Desktop: https://api.whatsapp.com/send?phone=...
  */
 export function formatWhatsAppUrl(
   phoneNumber: string,
   _clientName?: string,
   _venue?: string,
-  appType: WhatsAppType = 'business'
+  _appType: WhatsAppType = 'business'
 ): string {
   const cleanedDigits = normalizePhoneNumber(phoneNumber);
 
-  if (appType === 'business') {
-    if (typeof navigator !== 'undefined') {
-      const ua = navigator.userAgent || '';
-      const isAndroid = /Android/i.test(ua);
-      const isIOS = /iPhone|iPad|iPod/i.test(ua);
-
-      if (isAndroid) {
-        // Direct package-targeted Android Intent for WhatsApp Business
-        return `intent://send?phone=${cleanedDigits}#Intent;package=com.whatsapp.w4b;scheme=whatsapp;end;`;
-      }
-
-      if (isIOS) {
-        return `whatsapp-business://send?phone=${cleanedDigits}`;
-      }
-    }
-
-    // Default universal web / desktop link
-    return `https://api.whatsapp.com/send?phone=${cleanedDigits}`;
+  if (isAndroidDevice()) {
+    // Canonical Android Intent URI strictly targeting WhatsApp Business (com.whatsapp.w4b)
+    // No S.browser_fallback_url to api.whatsapp.com so it never falls back to personal WhatsApp
+    return `intent://send?phone=${cleanedDigits}#Intent;scheme=whatsapp;package=com.whatsapp.w4b;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end`;
   }
 
-  // Standard Personal WhatsApp
-  return `https://wa.me/${cleanedDigits}`;
+  if (isIOSDevice()) {
+    // Official iOS URL scheme for WhatsApp Business (net.whatsapp.WhatsAppSMB)
+    return `whatsapp-smb://send?phone=${cleanedDigits}`;
+  }
+
+  // Desktop web link
+  return `https://api.whatsapp.com/send?phone=${cleanedDigits}`;
 }
 
 /**
@@ -412,11 +465,8 @@ export function openWhatsApp(
   if (typeof window === 'undefined') return;
 
   const url = formatWhatsAppUrl(phoneNumber, clientName, venue, appType);
-  const ua = navigator.userAgent || '';
-  const isAndroid = /Android/i.test(ua);
-  const isIOS = /iPhone|iPad|iPod/i.test(ua);
 
-  if (isAndroid || isIOS) {
+  if (isAndroidDevice() || isIOSDevice()) {
     window.location.href = url;
   } else {
     window.open(url, '_blank', 'noopener,noreferrer');

@@ -22,6 +22,7 @@ import {
   formatDueDateLabel,
   formatWhatsAppUrl,
   getTodayDateString,
+  getWhatsAppLinkProps,
   offsetDateString,
 } from '../utils/dateUtils';
 import { ScheduleCallModal } from './ScheduleCallModal';
@@ -486,8 +487,7 @@ export const KanbanView: React.FC<KanbanViewProps> = ({
           </a>
           <a
             href={waUrl}
-            target={typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent) ? undefined : '_blank'}
-            rel={typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent) ? undefined : 'noopener noreferrer'}
+            {...getWhatsAppLinkProps()}
             className="text-emerald-400 hover:text-emerald-300 px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 flex items-center gap-1 cursor-pointer"
             title="Open directly in WhatsApp Business"
           >

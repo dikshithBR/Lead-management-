@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { X, ArrowRight, CheckCircle2, PhoneCall, Sparkles, MessageSquare, Clock } from 'lucide-react';
 import { Lead, PipelineStage } from '../types/lead';
-import { calculateTargetStageDeadline, formatWhatsAppUrl, openWhatsApp } from '../utils/dateUtils';
+import { calculateTargetStageDeadline, formatWhatsAppUrl, getWhatsAppLinkProps } from '../utils/dateUtils';
 
 interface ReturnToPipelineModalProps {
   isOpen: boolean;
@@ -156,8 +156,7 @@ export const ReturnToPipelineModal: React.FC<ReturnToPipelineModalProps> = ({
             </a>
             <a
               href={waUrl}
-              target={typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent) ? undefined : "_blank"}
-              rel={typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent) ? undefined : "noopener noreferrer"}
+              {...getWhatsAppLinkProps()}
               className="px-2 py-1 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 rounded-lg border border-emerald-500/30 transition-colors flex items-center gap-1 text-xs cursor-pointer"
               title="Chat on WhatsApp Business"
             >

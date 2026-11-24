@@ -25,6 +25,7 @@ import {
   formatWhatsAppUrl,
   getTodayDateString,
   getUrgencyStatus,
+  getWhatsAppLinkProps,
   isLeadCompletedOnDate,
   offsetDateString,
   parseDateString,
@@ -490,8 +491,7 @@ export const ActionsTodayView: React.FC<ActionsTodayViewProps> = ({
                       {/* DEDICATED GREEN WHATSAPP BUSINESS BUTTON */}
                       <a
                         href={waUrl}
-                        target={typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent) ? undefined : '_blank'}
-                        rel={typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent) ? undefined : 'noopener noreferrer'}
+                        {...getWhatsAppLinkProps()}
                         className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-[0_0_15px_rgba(16,185,129,0.3)] transition-all transform active:scale-95"
                         title="Open directly in WhatsApp Business"
                       >

@@ -25,10 +25,8 @@ import { useLeadContext } from '../context/LeadContext';
 import {
   formatDueDateLabel,
   formatWhatsAppUrl,
-  openWhatsApp,
+  getWhatsAppLinkProps,
   STAGE_PROGRESSION,
-  getTodayDateString,
-  offsetDateString,
 } from '../utils/dateUtils';
 import { exportLeadsToCSV } from '../utils/csvExport';
 import { ScheduleCallModal } from './ScheduleCallModal';
@@ -357,11 +355,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                             <span>{lead.phone}</span>
                           </a>
                           
-                          {/* WhatsApp Business Direct (Android Native Intent Ready) */}
+                          {/* WhatsApp Business Direct (Android Native Intent & iOS SMB Scheme Ready) */}
                           <a
                             href={waUrl}
-                            target={typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent) ? undefined : "_blank"}
-                            rel={typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent) ? undefined : "noopener noreferrer"}
+                            {...getWhatsAppLinkProps()}
                             className="inline-flex items-center gap-1 px-1.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25 border border-emerald-500/30 transition-all ml-1 cursor-pointer"
                             title="Open in WhatsApp Business"
                           >
