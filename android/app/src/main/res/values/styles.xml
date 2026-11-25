@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.LeadFlowCRM" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#090f1d</item>
+        <item name="android:statusBarColor">#090f1d</item>
+        <item name="android:navigationBarColor">#090f1d</item>
+        <item name="android:colorPrimary">#2563eb</item>
+        <item name="android:colorPrimaryDark">#090f1d</item>
+        <item name="android:colorAccent">#3b82f6</item>
+    </style>
+</resources>

@@ -1,0 +1,58 @@
+name: Build Android APK
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'android/**'
+      - '.github/workflows/build-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build_apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build Android APK
+        working-directory: android
+        run: gradle assembleDebug --no-daemon
+
+      - name: Prepare APK asset
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk LeadFlow-CRM.apk
+          ls -lh LeadFlow-CRM.apk
+
+      - name: Upload APK workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LeadFlow-CRM-APK
+          path: LeadFlow-CRM.apk
+
+      - name: Publish downloadable APK to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view latest-apk >/dev/null 2>&1; then
+            gh release upload latest-apk LeadFlow-CRM.apk --clobber
+          else
+            gh release create latest-apk LeadFlow-CRM.apk \
+              --title "LeadFlow CRM Android APK" \
+              --notes "Installable Android APK for LeadFlow CRM with real-time Firestore sync, native WhatsApp Business (com.whatsapp.w4b) launcher, and live web updates."
+          fi
