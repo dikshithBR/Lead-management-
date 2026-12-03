@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { X, Sparkles, Plus, Calendar, Phone, User as UserIcon, MapPin, Tag, Check } from 'lucide-react';
-import { Lead, PipelineStage, ALL_STAGES } from '../types/lead';
+import { Lead, PipelineStage, MAIN_PIPELINE_STAGES } from '../types/lead';
 import { useLeadContext } from '../context/LeadContext';
 import { getTodayDateString, offsetDateString, calculateTargetStageDeadline } from '../utils/dateUtils';
 
@@ -32,7 +32,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
   const [nextActionNote, setNextActionNote] = useState('');
   const [actionDueDate, setActionDueDate] = useState(offsetDateString(getTodayDateString(), 3));
   const [leadSource, setLeadSource] = useState(allSources[0] || 'Website Direct');
-  const [venue, setVenue] = useState(allVenues[0] || 'Downtown Executive Hub');
+  const [venue, setVenue] = useState(allVenues[0] || '');
 
   // Custom Source creation state
   const [isAddingSource, setIsAddingSource] = useState(false);
@@ -69,14 +69,34 @@ export const LeadModal: React.FC<LeadModalProps> = ({
         setActionDueDate(rule.dueDateStr);
       }
       setLeadSource(allSources[0] || 'Website Direct');
-      setVenue(allVenues[0] || 'Downtown Executive Hub');
+      setVenue(allVenues[0] || '');
     }
     setIsAddingSource(false);
     setIsAddingVenue(false);
     setNewSourceName('');
     setNewVenueName('');
     setErrors({});
-  }, [leadToEdit, initialStage, isOpen, allSources, allVenues]);
+  }, [leadToEdit, initialStage, isOpen]);
+
+  // Once custom venues load from Firestore, default the venue dropdown if nothing is selected yet
+  useEffect(() => {
+    if (isOpen && !leadToEdit && !venue && allVenues.length > 0) {
+      setVenue(allVenues[0]);
+    }
+  }, [allVenues, isOpen, leadToEdit, venue]);
+
+  // Keep stage options restricted to the 6 main stages for new leads;
+  // when editing an existing lead currently in a follow-up sub-stage, preserve its current stage option.
+  const stageOptions: PipelineStage[] =
+    leadToEdit && !MAIN_PIPELINE_STAGES.includes(leadToEdit.stage)
+      ? [leadToEdit.stage, ...MAIN_PIPELINE_STAGES]
+      : MAIN_PIPELINE_STAGES;
+
+  // Preserve an existing lead's saved venue when editing even if it isn't in the current venue list.
+  const venueOptions: string[] =
+    leadToEdit && leadToEdit.venue && !allVenues.includes(leadToEdit.venue)
+      ? [leadToEdit.venue, ...allVenues]
+      : allVenues;
 
   if (!isOpen) return null;
 
@@ -108,6 +128,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
     }
     if (!nextActionNote.trim()) errs.nextActionNote = 'Next action note is required';
     if (!actionDueDate) errs.actionDueDate = 'Action deadline date is required';
+    if (!venue.trim()) errs.venue = 'Please select or add a venue location';
     setErrors(errs);
     return Object.keys(errs).length === 0;
   };
@@ -244,7 +265,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                   : 'border-white/[0.08] focus:border-blue-500 focus:ring-blue-500'
               }`}
             >
-              {ALL_STAGES.map((s) => (
+              {stageOptions.map((s) => (
                 <option key={s} value={s} className="bg-[#0f1b35] text-white">
                   {s}
                 </option>
@@ -391,7 +412,12 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                   }}
                   className="w-full px-3 py-2 bg-[#090f1d] border border-white/[0.08] focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-xl text-sm text-white transition-colors cursor-pointer"
                 >
-                  {allVenues.map((v) => (
+                  {venueOptions.length === 0 && (
+                    <option value="" disabled className="bg-[#0f1b35] text-slate-400">
+                      Select or add a venue...
+                    </option>
+                  )}
+                  {venueOptions.map((v) => (
                     <option key={v} value={v} className="bg-[#0f1b35] text-white">
                       {v}
                     </option>
@@ -401,6 +427,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                   </option>
                 </select>
               )}
+              {errors.venue && <p className="text-xs text-rose-400 mt-1">{errors.venue}</p>}
             </div>
 
             {/* Lead Source Dropdown / Creator */}

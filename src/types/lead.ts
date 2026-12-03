@@ -29,6 +29,15 @@ export const ALL_STAGES: PipelineStage[] = [
   'Redundant',
 ];
 
+export const MAIN_PIPELINE_STAGES: PipelineStage[] = [
+  'Inquired',
+  'Trial',
+  'Second Trial',
+  'Call on Custom Date',
+  'Converted',
+  'Redundant',
+];
+
 export interface Lead {
   id: string;
   name: string;
@@ -72,10 +81,4 @@ export const DEFAULT_SOURCES: string[] = [
   'Corporate Partner',
 ];
 
-export const DEFAULT_VENUES: string[] = [
-  'Downtown Executive Hub',
-  'Westside Arena & Lounge',
-  'Uptown Creative Studio',
-  'Harbor View Pavilion',
-  'Northside Fitness & Spa',
-];
+export const DEFAULT_VENUES: string[] = [];
