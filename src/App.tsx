@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { LeadProvider, useLeadContext } from './context/LeadContext';
-import { Navbar, ActiveView } from './components/Navbar';
+import { ThemeProvider } from './context/ThemeContext';
+import { Navbar, MobileTabBar, ActiveView } from './components/Navbar';
 import { DashboardView } from './components/DashboardView';
 import { KanbanView } from './components/KanbanView';
 import { ActionsTodayView } from './components/ActionsTodayView';
@@ -41,7 +42,7 @@ const MainApp: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#090f1d] text-slate-100 flex flex-col font-sans">
+    <div className="min-h-screen liquid-canvas text-slate-900 dark:text-slate-100 flex flex-col font-sans">
       {/* Top Navbar */}
       <Navbar
         activeView={activeView}
@@ -50,29 +51,31 @@ const MainApp: React.FC = () => {
       />
 
       {/* Main Content Area */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        {activeView === 'dashboard' && (
-          <DashboardView
-            onEditLead={handleEditLead}
-            onRequestDelete={handleRequestDelete}
-            onOpenAddModal={() => handleOpenAddModal('Inquired')}
-          />
-        )}
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
+        <div key={activeView} className="motion-view-enter">
+          {activeView === 'dashboard' && (
+            <DashboardView
+              onEditLead={handleEditLead}
+              onRequestDelete={handleRequestDelete}
+              onOpenAddModal={() => handleOpenAddModal('Inquired')}
+            />
+          )}
 
-        {activeView === 'kanban' && (
-          <KanbanView
-            onEditLead={handleEditLead}
-            onRequestDelete={handleRequestDelete}
-            onOpenAddModalWithStage={(stage) => handleOpenAddModal(stage)}
-          />
-        )}
+          {activeView === 'kanban' && (
+            <KanbanView
+              onEditLead={handleEditLead}
+              onRequestDelete={handleRequestDelete}
+              onOpenAddModalWithStage={(stage) => handleOpenAddModal(stage)}
+            />
+          )}
 
-        {activeView === 'actions' && (
-          <ActionsTodayView
-            onEditLead={handleEditLead}
-            onOpenAddModal={() => handleOpenAddModal('Inquired')}
-          />
-        )}
+          {activeView === 'actions' && (
+            <ActionsTodayView
+              onEditLead={handleEditLead}
+              onOpenAddModal={() => handleOpenAddModal('Inquired')}
+            />
+          )}
+        </div>
       </main>
 
       {/* Modals & Notifications */}
@@ -95,23 +98,28 @@ const MainApp: React.FC = () => {
 
       <NotificationToast />
 
-      {/* Minimal Footer */}
-      <footer className="border-t border-white/[0.04] py-4 bg-[#090f1d] text-center text-xs text-slate-500">
+      {/* Minimal Frosted Footer (padded on mobile to clear floating dock) */}
+      <footer className="border-t border-slate-900/[0.06] dark:border-white/[0.07] py-4 pb-28 md:pb-4 bg-white/40 dark:bg-[#060b16]/55 backdrop-blur-xl text-center text-xs text-slate-500 dark:text-slate-400">
         <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
           <p>© 2026 LeadFlow CRM • High-Velocity Client Pipeline CRM</p>
-          <p className="font-mono text-[11px] text-slate-400">
+          <p className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
             Offline-First Local Storage Engine
           </p>
         </div>
       </footer>
+
+      {/* Floating Translucent Mobile Bottom Tab Bar */}
+      <MobileTabBar activeView={activeView} setActiveView={setActiveView} />
     </div>
   );
 };
 
 export default function App() {
   return (
-    <LeadProvider>
-      <MainApp />
-    </LeadProvider>
+    <ThemeProvider>
+      <LeadProvider>
+        <MainApp />
+      </LeadProvider>
+    </ThemeProvider>
   );
 }

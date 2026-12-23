@@ -33,6 +33,7 @@ import {
 } from '../utils/dateUtils';
 import { ScheduleCallModal } from './ScheduleCallModal';
 import { ReturnToPipelineModal } from './ReturnToPipelineModal';
+import { ActionsTodaySkeleton, useInitialSkeleton } from './SkeletonLoaders';
 
 type ActionSubFilter = 'due_today' | 'overdue' | 'upcoming' | 'completed';
 
@@ -63,11 +64,13 @@ export const ActionsTodayView: React.FC<ActionsTodayViewProps> = ({
 }) => {
   const {
     leads,
+    isCloudConnected,
     markActionDone,
     rescheduleLead,
     changeStage,
     advanceToNextStage,
   } = useLeadContext();
+  const showSkeleton = useInitialSkeleton(leads.length, isCloudConnected);
 
   const todayStr = getTodayDateString();
   const [selectedDate, setSelectedDate] = useState<string>(todayStr);
@@ -155,31 +158,31 @@ export const ActionsTodayView: React.FC<ActionsTodayViewProps> = ({
   const getStageBadgeClass = (stage: PipelineStage) => {
     switch (stage) {
       case 'Completed':
-        return 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
+        return 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border-emerald-500/25';
       case 'Inquired':
-        return 'bg-blue-500/10 text-blue-400 border-blue-500/20';
+        return 'bg-blue-500/12 text-blue-700 dark:text-blue-400 border-blue-500/25';
       case 'Trial':
-        return 'bg-cyan-500/10 text-cyan-400 border-cyan-500/20';
+        return 'bg-cyan-500/12 text-cyan-700 dark:text-cyan-400 border-cyan-500/25';
       case 'First Follow-up':
-        return 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20';
+        return 'bg-indigo-500/12 text-indigo-700 dark:text-indigo-400 border-indigo-500/25';
       case 'Second Follow-up':
-        return 'bg-purple-500/10 text-purple-400 border-purple-500/20';
+        return 'bg-purple-500/12 text-purple-700 dark:text-purple-400 border-purple-500/25';
       case 'Second Trial':
-        return 'bg-amber-500/10 text-amber-400 border-amber-500/20';
+        return 'bg-amber-500/12 text-amber-700 dark:text-amber-400 border-amber-500/25';
       case 'Third Follow-up':
-        return 'bg-teal-500/15 text-teal-300 border-teal-500/30';
+        return 'bg-teal-500/12 text-teal-700 dark:text-teal-300 border-teal-500/25';
       case 'Fourth Follow-up':
-        return 'bg-sky-500/15 text-sky-300 border-sky-500/30';
+        return 'bg-sky-500/12 text-sky-700 dark:text-sky-300 border-sky-500/25';
       case 'Fifth Follow-up':
-        return 'bg-orange-500/15 text-orange-300 border-orange-500/30';
+        return 'bg-orange-500/12 text-orange-700 dark:text-orange-300 border-orange-500/25';
       case 'Sixth Follow-up':
-        return 'bg-violet-500/15 text-violet-300 border-violet-500/30';
+        return 'bg-violet-500/12 text-violet-700 dark:text-violet-300 border-violet-500/25';
       case 'Call on Custom Date':
-        return 'bg-purple-500/15 text-purple-300 border-purple-500/30';
+        return 'bg-purple-500/14 text-purple-700 dark:text-purple-300 border-purple-500/30';
       case 'Converted':
-        return 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30';
+        return 'bg-emerald-500/16 text-emerald-700 dark:text-emerald-400 border-emerald-500/35';
       case 'Redundant':
-        return 'bg-slate-500/10 text-slate-400 border-slate-500/20';
+        return 'bg-slate-500/10 text-slate-600 dark:text-slate-400 border-slate-500/20';
     }
   };
 
@@ -192,28 +195,28 @@ export const ActionsTodayView: React.FC<ActionsTodayViewProps> = ({
 
   return (
     <div className="space-y-4">
-      {/* Option B: Specific-Day Date Selector Header Bar */}
-      <div className="bg-[#0f1b35] border border-white/[0.08] rounded-2xl p-3 sm:px-4 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400 shrink-0">
+      {/* Specific-Day Date Selector Header Bar */}
+      <div className="glass-panel border rounded-3xl p-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-2xl bg-blue-500/15 border border-blue-400/30 glass-bevel flex items-center justify-center text-blue-600 dark:text-blue-300 shrink-0">
             <Calendar className="w-4 h-4" />
           </div>
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <h2 className="text-sm font-bold text-white">
+              <h2 className="text-sm font-bold text-slate-900 dark:text-white">
                 {formatReadableDate(selectedDate)}
               </h2>
               {isViewingToday ? (
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
                   Today
                 </span>
               ) : (
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-indigo-500/12 text-indigo-700 dark:text-indigo-300 border border-indigo-500/25">
                   Day Snapshot
                 </span>
               )}
             </div>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">
               Showing Due, Overdue, Upcoming, and Completed actions specifically for {isViewingToday ? 'today' : shortSelectedDate}.
             </p>
           </div>
@@ -224,7 +227,7 @@ export const ActionsTodayView: React.FC<ActionsTodayViewProps> = ({
           <button
             type="button"
             onClick={() => setSelectedDate(offsetDateString(selectedDate, -1))}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium bg-[#090f1d] hover:bg-[#18274b] text-slate-200 border border-white/[0.08] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium glass-pill-btn text-slate-700 dark:text-slate-200 border motion-interactive cursor-pointer"
             title="Previous Day"
           >
             <ChevronLeft className="w-3.5 h-3.5" />
@@ -237,14 +240,14 @@ export const ActionsTodayView: React.FC<ActionsTodayViewProps> = ({
             onChange={(e) => {
               if (e.target.value) setSelectedDate(e.target.value);
             }}
-            className="px-2.5 py-1.5 rounded-xl text-xs font-mono bg-[#090f1d] border border-white/[0.08] focus:border-blue-500 text-white cursor-pointer"
+            className="px-3 py-1.5 rounded-full text-xs font-mono glass-well border focus:border-blue-400 text-slate-900 dark:text-white cursor-pointer"
             title="Pick a specific date"
           />
 
           <button
             type="button"
             onClick={() => setSelectedDate(offsetDateString(selectedDate, 1))}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium bg-[#090f1d] hover:bg-[#18274b] text-slate-200 border border-white/[0.08] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium glass-pill-btn text-slate-700 dark:text-slate-200 border motion-interactive cursor-pointer"
             title="Next Day"
           >
             <span className="hidden sm:inline">Next</span>
@@ -255,7 +258,7 @@ export const ActionsTodayView: React.FC<ActionsTodayViewProps> = ({
             <button
               type="button"
               onClick={() => setSelectedDate(todayStr)}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-500/30 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold bg-blue-500/15 hover:bg-blue-500/25 text-blue-700 dark:text-blue-200 border border-blue-400/30 glass-bevel motion-interactive cursor-pointer"
               title="Jump back to Today"
             >
               <RotateCcw className="w-3 h-3" />
@@ -265,26 +268,26 @@ export const ActionsTodayView: React.FC<ActionsTodayViewProps> = ({
         </div>
       </div>
 
-      {/* Top 4 Action KPI Chips Strip (Each opens its own dedicated tab) */}
+      {/* Top 4 Action KPI Chips Strip */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {/* Due for Today Chip */}
         <button
           onClick={() => setSubFilter('due_today')}
-          className={`p-3.5 rounded-2xl border transition-all text-left cursor-pointer flex items-center justify-between ${
+          className={`p-4 rounded-3xl border glass-card motion-card text-left cursor-pointer flex items-center justify-between ${
             subFilter === 'due_today'
-              ? 'bg-[#1b233a] border-amber-500/50 shadow-[0_0_20px_rgba(245,158,11,0.15)] ring-1 ring-amber-500/30'
-              : 'bg-[#0f1b35] border-white/[0.08] hover:border-amber-500/30'
+              ? 'border-amber-400/60 ring-1 ring-amber-400/30'
+              : 'hover:border-amber-400/40'
           }`}
         >
           <div className="space-y-0.5">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-amber-300/80">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-amber-700/85 dark:text-amber-300/85">
               {isViewingToday ? 'Due Today' : `Due ${shortSelectedDate}`}
             </span>
-            <div className="text-xl font-bold font-mono text-amber-400">
+            <div className="text-2xl font-bold font-mono text-amber-600 dark:text-amber-400">
               {dayBuckets.dueToday.length}
             </div>
           </div>
-          <div className="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+          <div className="w-9 h-9 rounded-2xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-600 dark:text-amber-300 shrink-0">
             <CalendarCheck2 className="w-5 h-5" />
           </div>
         </button>
@@ -292,21 +295,21 @@ export const ActionsTodayView: React.FC<ActionsTodayViewProps> = ({
         {/* Overdue Chip */}
         <button
           onClick={() => setSubFilter('overdue')}
-          className={`p-3.5 rounded-2xl border transition-all text-left cursor-pointer flex items-center justify-between ${
+          className={`p-4 rounded-3xl border glass-card motion-card text-left cursor-pointer flex items-center justify-between ${
             subFilter === 'overdue'
-              ? 'bg-[#221727] border-rose-500/50 shadow-[0_0_20px_rgba(244,63,94,0.15)] ring-1 ring-rose-500/30'
-              : 'bg-[#0f1b35] border-white/[0.08] hover:border-rose-500/30'
+              ? 'border-rose-400/60 ring-1 ring-rose-400/30'
+              : 'hover:border-rose-400/40'
           }`}
         >
           <div className="space-y-0.5">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-rose-300/80">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-rose-700/85 dark:text-rose-300/85">
               Overdue
             </span>
-            <div className="text-xl font-bold font-mono text-rose-400">
+            <div className="text-2xl font-bold font-mono text-rose-600 dark:text-rose-400">
               {dayBuckets.overdue.length}
             </div>
           </div>
-          <div className="w-9 h-9 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400">
+          <div className="w-9 h-9 rounded-2xl bg-rose-500/15 border border-rose-400/30 flex items-center justify-center text-rose-600 dark:text-rose-300 shrink-0">
             <AlertTriangle className="w-5 h-5" />
           </div>
         </button>
@@ -314,21 +317,21 @@ export const ActionsTodayView: React.FC<ActionsTodayViewProps> = ({
         {/* Upcoming Chip */}
         <button
           onClick={() => setSubFilter('upcoming')}
-          className={`p-3.5 rounded-2xl border transition-all text-left cursor-pointer flex items-center justify-between ${
+          className={`p-4 rounded-3xl border glass-card motion-card text-left cursor-pointer flex items-center justify-between ${
             subFilter === 'upcoming'
-              ? 'bg-[#132347] border-blue-500/50 shadow-[0_0_20px_rgba(59,130,246,0.15)] ring-1 ring-blue-500/30'
-              : 'bg-[#0f1b35] border-white/[0.08] hover:border-blue-500/30'
+              ? 'border-blue-400/60 ring-1 ring-blue-400/30'
+              : 'hover:border-blue-400/40'
           }`}
         >
           <div className="space-y-0.5">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-blue-300/80">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-blue-700/85 dark:text-blue-300/85">
               Upcoming
             </span>
-            <div className="text-xl font-bold font-mono text-blue-400">
+            <div className="text-2xl font-bold font-mono text-blue-600 dark:text-blue-400">
               {dayBuckets.upcoming.length}
             </div>
           </div>
-          <div className="w-9 h-9 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400">
+          <div className="w-9 h-9 rounded-2xl bg-blue-500/15 border border-blue-400/30 flex items-center justify-center text-blue-600 dark:text-blue-300 shrink-0">
             <Clock className="w-5 h-5" />
           </div>
         </button>
@@ -336,35 +339,35 @@ export const ActionsTodayView: React.FC<ActionsTodayViewProps> = ({
         {/* Completed Chip */}
         <button
           onClick={() => setSubFilter('completed')}
-          className={`p-3.5 rounded-2xl border transition-all text-left cursor-pointer flex items-center justify-between ${
+          className={`p-4 rounded-3xl border glass-card motion-card text-left cursor-pointer flex items-center justify-between ${
             subFilter === 'completed'
-              ? 'bg-[#0f2824] border-emerald-500/50 shadow-[0_0_20px_rgba(16,185,129,0.15)] ring-1 ring-emerald-500/30'
-              : 'bg-[#0f1b35] border-white/[0.08] hover:border-emerald-500/30'
+              ? 'border-emerald-400/60 ring-1 ring-emerald-400/30'
+              : 'hover:border-emerald-400/40'
           }`}
         >
           <div className="space-y-0.5">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-300/80">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-700/85 dark:text-emerald-300/85">
               Completed
             </span>
-            <div className="text-xl font-bold font-mono text-emerald-400">
+            <div className="text-2xl font-bold font-mono text-emerald-600 dark:text-emerald-400">
               {dayBuckets.completed.length}
             </div>
           </div>
-          <div className="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+          <div className="w-9 h-9 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-600 dark:text-emerald-300 shrink-0">
             <CheckCircle className="w-5 h-5" />
           </div>
         </button>
       </div>
 
-      {/* 4 Distinct Sub-filter Tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-2 bg-[#0f1b35] p-2 rounded-2xl border border-white/[0.08]">
-        <div className="flex items-center gap-1.5 flex-wrap">
+      {/* 4 Distinct Sub-filter Segmented Tabs */}
+      <div className="flex flex-wrap items-center justify-between gap-2 glass-panel p-2 rounded-3xl border">
+        <div className="inline-flex items-center gap-1 p-1 rounded-full glass-segment-track flex-wrap">
           <button
             onClick={() => setSubFilter('due_today')}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold motion-interactive cursor-pointer ${
               subFilter === 'due_today'
-                ? 'bg-amber-500/20 text-amber-200 border border-amber-500/40 shadow-sm'
-                : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'
+                ? 'glass-segment-active text-amber-700 dark:text-amber-300'
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             {isViewingToday ? 'Due for Today' : `Due on ${shortSelectedDate}`} ({dayBuckets.dueToday.length})
@@ -372,10 +375,10 @@ export const ActionsTodayView: React.FC<ActionsTodayViewProps> = ({
 
           <button
             onClick={() => setSubFilter('overdue')}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold motion-interactive cursor-pointer ${
               subFilter === 'overdue'
-                ? 'bg-rose-500/20 text-rose-200 border border-rose-500/40 shadow-sm'
-                : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'
+                ? 'glass-segment-active text-rose-700 dark:text-rose-300'
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             Overdue ({dayBuckets.overdue.length})
@@ -383,10 +386,10 @@ export const ActionsTodayView: React.FC<ActionsTodayViewProps> = ({
 
           <button
             onClick={() => setSubFilter('upcoming')}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold motion-interactive cursor-pointer ${
               subFilter === 'upcoming'
-                ? 'bg-blue-600/20 text-blue-300 border border-blue-500/30 shadow-sm'
-                : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'
+                ? 'glass-segment-active text-blue-700 dark:text-blue-300'
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             Upcoming ({dayBuckets.upcoming.length})
@@ -394,29 +397,31 @@ export const ActionsTodayView: React.FC<ActionsTodayViewProps> = ({
 
           <button
             onClick={() => setSubFilter('completed')}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold motion-interactive cursor-pointer ${
               subFilter === 'completed'
-                ? 'bg-emerald-600/20 text-emerald-300 border border-emerald-500/30 shadow-sm'
-                : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'
+                ? 'glass-segment-active text-emerald-700 dark:text-emerald-300'
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             Completed ({dayBuckets.completed.length})
           </button>
         </div>
 
-        <div className="text-xs text-slate-400 font-mono hidden sm:block pr-2">
+        <div className="text-xs text-slate-500 dark:text-slate-400 font-mono hidden sm:block pr-2">
           {filteredActionLeads.length} {filteredActionLeads.length === 1 ? 'lead' : 'leads'}
         </div>
       </div>
 
       {/* Action Cards List */}
-      <div className="space-y-3">
-        {filteredActionLeads.length === 0 ? (
-          <div className="p-12 text-center bg-[#0f1b35] border border-white/[0.08] rounded-2xl">
-            <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mx-auto mb-3">
+      <div key={`${selectedDate}-${subFilter}`} className="space-y-3 motion-view-enter">
+        {showSkeleton ? (
+          <ActionsTodaySkeleton cards={3} />
+        ) : filteredActionLeads.length === 0 ? (
+          <div className="p-12 text-center glass-panel border rounded-3xl">
+            <div className="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 glass-bevel flex items-center justify-center text-emerald-600 dark:text-emerald-300 mx-auto mb-3">
               <CheckCircle className="w-6 h-6" />
             </div>
-            <h3 className="text-base font-bold text-white">
+            <h3 className="text-base font-bold text-slate-900 dark:text-white">
               {subFilter === 'due_today'
                 ? `No Actions Due ${isViewingToday ? 'Today' : `on ${shortSelectedDate}`}`
                 : subFilter === 'overdue'
@@ -425,7 +430,7 @@ export const ActionsTodayView: React.FC<ActionsTodayViewProps> = ({
                 ? `No Actions Completed ${isViewingToday ? 'Today' : `on ${shortSelectedDate}`}`
                 : `No Upcoming Actions After ${isViewingToday ? 'Today' : shortSelectedDate}`}
             </h3>
-            <p className="text-xs text-slate-400 max-w-md mx-auto mt-1">
+            <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto mt-1">
               {subFilter === 'due_today'
                 ? 'All scheduled follow-ups for this day are clear. Check Overdue or Upcoming for other items.'
                 : subFilter === 'overdue'
@@ -437,7 +442,7 @@ export const ActionsTodayView: React.FC<ActionsTodayViewProps> = ({
             {leads.length === 0 && (
               <button
                 onClick={onOpenAddModal}
-                className="mt-4 px-4 py-2 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white transition-colors cursor-pointer"
+                className="mt-4 px-4 py-2 rounded-full text-xs font-semibold bg-gradient-to-r from-blue-600 to-indigo-500 hover:from-blue-500 hover:to-indigo-400 border border-white/30 text-white glass-bevel motion-interactive cursor-pointer"
               >
                 + Add Your First Lead
               </button>
@@ -453,25 +458,25 @@ export const ActionsTodayView: React.FC<ActionsTodayViewProps> = ({
             return (
               <div
                 key={lead.id}
-                className={`p-4 sm:p-5 rounded-2xl border transition-all duration-200 bg-[#0f1b35] hover:bg-[#122040] shadow-lg ${
+                className={`p-4 sm:p-5 rounded-3xl border glass-card motion-card ${
                   subFilter === 'completed'
-                    ? 'border-emerald-500/35'
+                    ? 'border-emerald-400/40'
                     : urgency.status === 'overdue'
-                    ? 'border-rose-500/30 hover:border-rose-500/50'
+                    ? 'border-rose-400/35 hover:border-rose-400/60'
                     : urgency.status === 'today'
-                    ? 'border-amber-500/30 hover:border-amber-500/50'
-                    : 'border-white/[0.08] hover:border-blue-500/40'
+                    ? 'border-amber-400/35 hover:border-amber-400/60'
+                    : 'hover:border-blue-400/45'
                 }`}
               >
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                   {/* Left Column: Client Details Box & Badges */}
                   <div className="space-y-2.5 min-w-0 flex-1">
                     {/* Client Name, Phone, and Direct WhatsApp Business Button */}
-                    <div className="flex flex-wrap items-center gap-3">
-                      <h4 className="text-base font-bold text-white tracking-tight flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <h4 className="text-base font-bold text-slate-900 dark:text-white tracking-tight flex items-center gap-2 flex-wrap">
                         {lead.name}
                         {completedOnSelectedDay && (
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
                             Done {isViewingToday ? 'Today' : shortSelectedDate}
                             {completedTimeStr ? ` • ${completedTimeStr}` : ''}
                           </span>
@@ -481,18 +486,18 @@ export const ActionsTodayView: React.FC<ActionsTodayViewProps> = ({
                       {/* Phone call link */}
                       <a
                         href={`tel:${lead.phone.replace(/\s+/g, '')}`}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#090f1d] border border-white/[0.08] text-xs font-mono text-slate-300 hover:text-blue-400 transition-colors"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full glass-well border text-xs font-mono text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 motion-interactive"
                         title="Click to call via telephone"
                       >
                         <Phone className="w-3.5 h-3.5 text-slate-400" />
                         <span>{lead.phone}</span>
                       </a>
 
-                      {/* DEDICATED GREEN WHATSAPP BUSINESS BUTTON */}
+                      {/* Dedicated Green WhatsApp Business Button */}
                       <a
                         href={waUrl}
                         {...getWhatsAppLinkProps()}
-                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-[0_0_15px_rgba(16,185,129,0.3)] transition-all transform active:scale-95"
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-600 hover:bg-emerald-500 border border-white/25 text-white text-xs font-semibold glass-bevel shadow-[0_6px_16px_-4px_rgba(16,185,129,0.4)] motion-interactive"
                         title="Open directly in WhatsApp Business"
                       >
                         <MessageSquare className="w-3.5 h-3.5 fill-current" />
@@ -501,12 +506,12 @@ export const ActionsTodayView: React.FC<ActionsTodayViewProps> = ({
 
                       {/* Urgency Badge */}
                       <span
-                        className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider border ${
+                        className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider border ${
                           urgency.status === 'overdue'
-                            ? 'bg-rose-500/15 text-rose-400 border-rose-500/30'
+                            ? 'bg-rose-500/12 text-rose-700 dark:text-rose-400 border-rose-500/25'
                             : urgency.status === 'today'
-                            ? 'bg-amber-500/15 text-amber-400 border-amber-500/30'
-                            : 'bg-blue-500/10 text-blue-300 border-blue-500/20'
+                            ? 'bg-amber-500/12 text-amber-700 dark:text-amber-400 border-amber-500/25'
+                            : 'bg-blue-500/10 text-blue-700 dark:text-blue-300 border-blue-500/20'
                         }`}
                       >
                         {urgency.text} • {urgency.subtext}
@@ -514,19 +519,19 @@ export const ActionsTodayView: React.FC<ActionsTodayViewProps> = ({
                     </div>
 
                     {/* Metadata Badges: Venue, Source, Stage, Outreach Sequence */}
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/[0.04] text-slate-300 border border-white/[0.06] text-xs">
-                        <MapPin className="w-3 h-3 text-blue-400 shrink-0" />
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-900/[0.045] dark:bg-white/[0.05] text-slate-700 dark:text-slate-300 text-xs">
+                        <MapPin className="w-3 h-3 text-blue-600 dark:text-blue-400 shrink-0" />
                         <span>{lead.venue}</span>
                       </span>
 
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 text-xs">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 text-xs">
                         <Tag className="w-3 h-3" />
                         <span>{lead.leadSource}</span>
                       </span>
 
                       <span
-                        className={`px-2 py-0.5 rounded-md text-xs font-semibold border ${getStageBadgeClass(
+                        className={`px-2.5 py-0.5 rounded-full text-xs font-semibold border ${getStageBadgeClass(
                           lead.stage
                         )}`}
                       >
@@ -534,7 +539,7 @@ export const ActionsTodayView: React.FC<ActionsTodayViewProps> = ({
                       </span>
 
                       {(lead.stage === 'Inquired' || lead.stage === 'Completed' || lead.outreachStep) && (
-                        <span className="px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-blue-500/15 text-blue-300 border border-blue-500/30">
+                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-blue-500/12 text-blue-700 dark:text-blue-300 border border-blue-500/25">
                           {(!lead.outreachStep || lead.outreachStep === 1) && 'Follow-up 1/3 (+3d)'}
                           {lead.outreachStep === 2 && 'Follow-up 2/3 (+2d)'}
                           {lead.outreachStep === 3 && 'Follow-up 3/3 (+2d)'}
@@ -545,10 +550,10 @@ export const ActionsTodayView: React.FC<ActionsTodayViewProps> = ({
 
                     {/* Completed Log Banner when completed on the selected day */}
                     {completedOnSelectedDay && lead.lastCompletedAction && (
-                      <div className="px-3 py-2 rounded-xl bg-emerald-950/35 border border-emerald-500/30 text-xs text-emerald-200 flex items-center gap-2">
-                        <CheckCircle className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                      <div className="px-3 py-2 rounded-2xl bg-emerald-500/10 dark:bg-emerald-950/35 border border-emerald-500/25 text-xs text-emerald-800 dark:text-emerald-200 flex items-center gap-2">
+                        <CheckCircle className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                         <span>
-                          <span className="font-semibold text-emerald-300">
+                          <span className="font-semibold text-emerald-700 dark:text-emerald-300">
                             Completed {isViewingToday ? 'Today' : `on ${shortSelectedDate}`}:
                           </span>{' '}
                           {lead.lastCompletedAction}
@@ -557,25 +562,25 @@ export const ActionsTodayView: React.FC<ActionsTodayViewProps> = ({
                     )}
 
                     {/* Highlighted Action Note Box */}
-                    <div className="p-3 rounded-xl bg-[#090f1d] border border-blue-500/20 text-xs text-slate-200 leading-relaxed shadow-inner">
-                      <div className="text-[10px] font-bold uppercase tracking-wider text-blue-400 mb-0.5 flex items-center gap-1">
+                    <div className="p-3 rounded-2xl glass-well border text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-0.5 flex items-center gap-1">
                         <Sparkles className="w-3 h-3" />
                         Next Follow-up Action
                       </div>
-                      <p className="font-medium text-slate-100">{lead.nextActionNote}</p>
+                      <p className="font-medium text-slate-900 dark:text-slate-100">{lead.nextActionNote}</p>
                     </div>
                   </div>
 
                   {/* Right Column: Quick Action Controls */}
-                  <div className="flex flex-wrap lg:flex-col items-center lg:items-end gap-2 shrink-0 border-t lg:border-t-0 lg:border-l border-white/[0.06] pt-3 lg:pt-0 lg:pl-4">
+                  <div className="flex flex-wrap lg:flex-col items-center lg:items-end gap-2 shrink-0 border-t lg:border-t-0 lg:border-l border-slate-900/[0.06] dark:border-white/[0.06] pt-3 lg:pt-0 lg:pl-4">
                     {/* Mark Done & Workflow Progression Buttons */}
                     <div className="flex items-center gap-1.5 flex-wrap">
                       <button
                         onClick={() => markActionDone(lead.id)}
-                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                        className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold motion-interactive cursor-pointer ${
                           completedOnSelectedDay
-                            ? 'bg-emerald-600 text-white shadow-[0_0_15px_rgba(16,185,129,0.3)]'
-                            : 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30'
+                            ? 'bg-emerald-600 text-white shadow-[0_6px_16px_-4px_rgba(16,185,129,0.4)]'
+                            : 'bg-emerald-500/12 hover:bg-emerald-500/22 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25'
                         }`}
                         title="Mark current follow-up action done"
                       >
@@ -621,20 +626,20 @@ export const ActionsTodayView: React.FC<ActionsTodayViewProps> = ({
                         lead.stage === 'Sixth Follow-up') && (
                         <button
                           onClick={() => changeStage(lead.id, 'Redundant')}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-600/25 hover:bg-rose-600/40 text-rose-200 border border-rose-500/40 shadow-sm transition-all cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-700 dark:text-rose-200 border border-rose-500/30 motion-interactive cursor-pointer"
                           title="Manually push lead to Redundant stage"
                         >
-                          <ArrowRight className="w-3.5 h-3.5 text-rose-300" />
+                          <ArrowRight className="w-3.5 h-3.5 text-rose-600 dark:text-rose-300" />
                           <span>Mark Redundant (Manual)</span>
                         </button>
                       )}
 
                       {/* 1-Click Advance to Next Enforced Stage */}
                       {lead.stage === 'Call on Custom Date' ? (
-                        <div className="flex items-center gap-1.5">
+                        <div className="flex items-center gap-1.5 flex-wrap">
                           <button
                             onClick={() => setReturnLead(lead)}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-md shadow-blue-600/30 transition-all cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-md shadow-blue-600/30 motion-interactive cursor-pointer"
                             title="Call completed: Add client back to pipeline"
                           >
                             <ArrowRight className="w-3.5 h-3.5" />
@@ -642,7 +647,7 @@ export const ActionsTodayView: React.FC<ActionsTodayViewProps> = ({
                           </button>
                           <button
                             onClick={() => changeStage(lead.id, 'Fifth Follow-up')}
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 transition-all cursor-pointer"
+                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-500/25 motion-interactive cursor-pointer"
                             title="Missed or no response on call: Advance to Follow-up 1 (+3d)"
                           >
                             <span>No Response (+3d)</span>
@@ -650,7 +655,7 @@ export const ActionsTodayView: React.FC<ActionsTodayViewProps> = ({
                           {urgency.status === 'overdue' && (
                             <button
                               onClick={() => rescheduleLead(lead.id, 1)}
-                              className="px-2 py-1.5 rounded-xl text-xs font-mono font-medium bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 transition-colors cursor-pointer"
+                              className="px-2.5 py-1.5 rounded-full text-xs font-mono font-medium bg-rose-500/12 hover:bg-rose-500/22 text-rose-700 dark:text-rose-300 border border-rose-500/25 motion-interactive cursor-pointer"
                               title="Missed call: Rollover to next day (+1d)"
                             >
                               +1d Missed
@@ -664,10 +669,10 @@ export const ActionsTodayView: React.FC<ActionsTodayViewProps> = ({
                         lead.stage !== 'Sixth Follow-up' && (
                           <button
                             onClick={() => advanceToNextStage(lead.id)}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-500/30 hover:border-blue-400/50 shadow-sm transition-all cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-blue-500/12 hover:bg-blue-500/22 text-blue-700 dark:text-blue-300 border border-blue-500/25 motion-interactive cursor-pointer"
                             title={`Advance to ${STAGE_PROGRESSION[lead.stage].nextStage} (${STAGE_PROGRESSION[lead.stage].intervalText})`}
                           >
-                            <ArrowRight className="w-3.5 h-3.5 text-blue-400" />
+                            <ArrowRight className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
                             <span>
                               Advance: {STAGE_PROGRESSION[lead.stage].nextStage} (
                               {STAGE_PROGRESSION[lead.stage].intervalText})
@@ -678,27 +683,27 @@ export const ActionsTodayView: React.FC<ActionsTodayViewProps> = ({
                     </div>
 
                     {/* Reschedule Shortcuts */}
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-1.5 flex-wrap">
                       <button
                         onClick={() => rescheduleLead(lead.id, 1)}
-                        className="px-2.5 py-1.5 rounded-xl text-xs font-medium bg-[#18274b] hover:bg-[#203666] text-slate-200 border border-white/[0.08] transition-colors cursor-pointer"
+                        className="px-3 py-1.5 rounded-full text-xs font-medium glass-pill-btn text-slate-700 dark:text-slate-200 border motion-interactive cursor-pointer"
                         title="Reschedule deadline by +1 Day"
                       >
                         +1 Day
                       </button>
                       <button
                         onClick={() => rescheduleLead(lead.id, 3)}
-                        className="px-2.5 py-1.5 rounded-xl text-xs font-medium bg-[#18274b] hover:bg-[#203666] text-slate-200 border border-white/[0.08] transition-colors cursor-pointer"
+                        className="px-3 py-1.5 rounded-full text-xs font-medium glass-pill-btn text-slate-700 dark:text-slate-200 border motion-interactive cursor-pointer"
                         title="Reschedule deadline by +3 Days"
                       >
                         +3 Days
                       </button>
                       <button
                         onClick={() => setSchedulingLead(lead)}
-                        className="px-2.5 py-1.5 rounded-xl text-xs font-medium bg-violet-600/20 hover:bg-violet-600/30 text-violet-300 border border-violet-500/30 transition-colors flex items-center gap-1 cursor-pointer"
+                        className="px-3 py-1.5 rounded-full text-xs font-medium bg-violet-500/12 hover:bg-violet-500/22 text-violet-700 dark:text-violet-300 border border-violet-400/30 motion-interactive flex items-center gap-1 cursor-pointer"
                         title="Set exact custom date client requested to be called"
                       >
-                        <Calendar className="w-3 h-3 text-violet-400" />
+                        <Calendar className="w-3 h-3 text-violet-600 dark:text-violet-400" />
                         <span>Custom Call Date</span>
                       </button>
                     </div>
@@ -715,10 +720,10 @@ export const ActionsTodayView: React.FC<ActionsTodayViewProps> = ({
                             changeStage(lead.id, newStage);
                           }
                         }}
-                        className="text-xs py-1.5 px-2 bg-[#18274b] border border-white/[0.08] text-slate-200 rounded-xl focus:border-blue-500 cursor-pointer"
+                        className="text-xs py-1.5 px-3 glass-well border text-slate-800 dark:text-slate-200 rounded-full focus:border-blue-400 cursor-pointer"
                       >
                         {ALL_STAGES.map((s) => (
-                          <option key={s} value={s}>
+                          <option key={s} value={s} className="bg-white text-slate-900 dark:bg-[#0f1b35] dark:text-white">
                             Stage: {s}
                           </option>
                         ))}
@@ -726,7 +731,7 @@ export const ActionsTodayView: React.FC<ActionsTodayViewProps> = ({
 
                       <button
                         onClick={() => onEditLead(lead)}
-                        className="p-1.5 text-slate-400 hover:text-blue-400 hover:bg-white/[0.04] rounded-lg transition-colors cursor-pointer"
+                        className="p-2 text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-900/[0.05] dark:hover:bg-white/[0.06] rounded-full motion-press cursor-pointer"
                         title="Edit Full Lead Profile"
                       >
                         <Edit2 className="w-3.5 h-3.5" />
