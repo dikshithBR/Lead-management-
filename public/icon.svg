@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="55%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#6366f1" />
+    </linearGradient>
+    <radialGradient id="glow" cx="25%" cy="18%" r="65%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="rim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.12" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded iOS-style app icon tile -->
+  <rect x="0" y="0" width="512" height="512" rx="112" fill="url(#bg)" />
+  <rect x="0" y="0" width="512" height="512" rx="112" fill="url(#glow)" />
+  <rect x="3" y="3" width="506" height="506" rx="109" fill="none" stroke="url(#rim)" stroke-width="6" />
+
+  <!-- Subtle frosted inner glass square -->
+  <rect x="116" y="116" width="280" height="280" rx="68" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-opacity="0.36" stroke-width="3" />
+
+  <!-- LeadFlow four-point sparkle emblem (matches Navbar brand mark) -->
+  <path
+    d="M256 148
+       C261 206 292 238 350 243
+       C292 248 261 280 256 338
+       C251 280 220 248 162 243
+       C220 238 251 206 256 148 Z"
+    fill="#ffffff"
+  />
+  <!-- Secondary accent star -->
+  <path
+    d="M332 146
+       C334 166 344 176 364 178
+       C344 180 334 190 332 210
+       C330 190 320 180 300 178
+       C320 176 330 166 332 146 Z"
+    fill="#e0e7ff"
+  />
+  <!-- Tiny base sparkle -->
+  <circle cx="192" cy="318" r="11" fill="#dbeafe" />
+</svg>

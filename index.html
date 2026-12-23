@@ -5,6 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>LeadFlow - Lead Management & Pipeline CRM</title>
     <meta name="description" content="Production-grade lead management CRM with Kanban pipeline, daily action tracker, offline-first local persistence, and WhatsApp direct client engagement." />
+    <meta name="theme-color" content="#070b14" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="LeadFlow" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
     <meta property="og:title" content="LeadFlow - Lead Management & Pipeline CRM" />
     <meta property="og:description" content="Production-grade lead management CRM with Kanban pipeline, daily action tracker, offline-first local persistence, and WhatsApp direct client engagement." />
     <meta property="og:type" content="website" />
@@ -14,12 +22,15 @@
         try {
           var saved = localStorage.getItem('leadflow-theme');
           var root = document.documentElement;
+          var themeMeta = document.querySelector('meta[name="theme-color"]');
           if (saved === 'light') {
             root.classList.remove('dark');
             root.style.colorScheme = 'light';
+            if (themeMeta) themeMeta.setAttribute('content', '#eef2fb');
           } else {
             root.classList.add('dark');
             root.style.colorScheme = 'dark';
+            if (themeMeta) themeMeta.setAttribute('content', '#070b14');
           }
         } catch (e) {}
       })();

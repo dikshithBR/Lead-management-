@@ -28,12 +28,15 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   useEffect(() => {
     const root = document.documentElement;
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
     if (theme === 'dark') {
       root.classList.add('dark');
       root.style.colorScheme = 'dark';
+      if (themeMeta) themeMeta.setAttribute('content', '#070b14');
     } else {
       root.classList.remove('dark');
       root.style.colorScheme = 'light';
+      if (themeMeta) themeMeta.setAttribute('content', '#eef2fb');
     }
     try {
       window.localStorage.setItem(STORAGE_KEY, theme);

@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { useLeadContext } from '../context/LeadContext';
 import { useTheme } from '../context/ThemeContext';
+import { PWAInstallButton } from './PWAInstallButton';
 
 export type ActiveView = 'dashboard' | 'kanban' | 'actions';
 
@@ -99,8 +100,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
           </div>
 
-          {/* Action Controls: Theme Toggle, Sync, Add Lead */}
-          <div className="flex items-center gap-2 shrink-0">
+          {/* Action Controls: Theme Toggle, Install App, Sync, Add Lead */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={toggleTheme}
@@ -110,6 +111,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
+
+            <PWAInstallButton />
 
             <button
               onClick={() => {

@@ -8,6 +8,7 @@ import { ActionsTodayView } from './components/ActionsTodayView';
 import { LeadModal } from './components/LeadModal';
 import { DeleteConfirmModal } from './components/DeleteConfirmModal';
 import { NotificationToast } from './components/NotificationToast';
+import { OfflineIndicator } from './components/OfflineIndicator';
 import { Lead, PipelineStage } from './types/lead';
 
 const MainApp: React.FC = () => {
@@ -97,6 +98,8 @@ const MainApp: React.FC = () => {
       />
 
       <NotificationToast />
+
+      <OfflineIndicator />
 
       {/* Minimal Frosted Footer (padded on mobile to clear floating dock) */}
       <footer className="border-t border-slate-900/[0.06] dark:border-white/[0.07] py-4 pb-28 md:pb-4 bg-white/40 dark:bg-[#060b16]/55 backdrop-blur-xl text-center text-xs text-slate-500 dark:text-slate-400">
