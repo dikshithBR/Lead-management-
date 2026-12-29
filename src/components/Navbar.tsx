@@ -40,7 +40,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="flex items-center justify-between h-16 gap-3">
           {/* Brand Logo & Tag */}
           <div className="flex items-center gap-3 shrink-0 min-w-0">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-blue-600 via-blue-500 to-indigo-500 flex items-center justify-center shadow-[0_6px_20px_-4px_rgba(59,130,246,0.5)] border border-white/40 glass-bevel shrink-0">
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-sky-500 via-blue-500 to-cyan-400 flex items-center justify-center shadow-[0_6px_22px_-4px_rgba(14,165,233,0.52)] border border-white/55 glass-bevel shrink-0">
               <Sparkles className="w-5 h-5 text-white" />
             </div>
             <div className="min-w-0">
@@ -48,7 +48,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <span className="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">
                   LeadFlow
                 </span>
-                <span className="hidden sm:inline-flex px-2 py-0.5 text-[10px] font-semibold tracking-wider uppercase rounded-full bg-blue-500/12 text-blue-700 dark:text-blue-300 border border-blue-500/20">
+                <span className="hidden sm:inline-flex px-2 py-0.5 text-[10px] font-semibold tracking-wider uppercase rounded-full bg-sky-500/14 text-sky-800 dark:text-sky-200 border border-sky-400/30">
                   Enterprise CRM
                 </span>
               </div>
@@ -141,7 +141,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             <button
               onClick={onOpenAddModal}
-              className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 h-9 text-xs font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-500 hover:from-blue-500 hover:to-indigo-400 border border-white/30 rounded-full glass-bevel shadow-[0_6px_20px_-4px_rgba(59,130,246,0.45)] motion-interactive cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 h-9 text-xs font-semibold text-white bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 border border-white/40 rounded-full glass-bevel shadow-[0_6px_20px_-4px_rgba(14,165,233,0.48)] motion-interactive cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span className="hidden sm:inline">Add Lead</span>

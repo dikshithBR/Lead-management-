@@ -8,12 +8,12 @@ interface ThemeContextValue {
   toggleTheme: () => void;
 }
 
-const STORAGE_KEY = 'leadflow-theme';
+const STORAGE_KEY = 'leadflow-theme-v2';
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
 function getInitialTheme(): ThemeMode {
-  if (typeof window === 'undefined') return 'dark';
+  if (typeof window === 'undefined') return 'light';
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
     if (saved === 'light' || saved === 'dark') return saved;
@@ -32,11 +32,11 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     if (theme === 'dark') {
       root.classList.add('dark');
       root.style.colorScheme = 'dark';
-      if (themeMeta) themeMeta.setAttribute('content', '#070b14');
+      if (themeMeta) themeMeta.setAttribute('content', '#060d1a');
     } else {
       root.classList.remove('dark');
       root.style.colorScheme = 'light';
-      if (themeMeta) themeMeta.setAttribute('content', '#eef2fb');
+      if (themeMeta) themeMeta.setAttribute('content', '#e6f2fc');
     }
     try {
       window.localStorage.setItem(STORAGE_KEY, theme);
