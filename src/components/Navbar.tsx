@@ -10,11 +10,8 @@ import {
   Layers,
   TrendingUp,
   RefreshCw,
-  Sun,
-  Moon,
 } from 'lucide-react';
 import { useLeadContext } from '../context/LeadContext';
-import { useTheme } from '../context/ThemeContext';
 
 export type ActiveView = 'dashboard' | 'kanban' | 'actions';
 
@@ -30,7 +27,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenAddModal,
 }) => {
   const { kpiStats, isCloudConnected, syncNow } = useLeadContext();
-  const { theme, toggleTheme } = useTheme();
   const [isSyncing, setIsSyncing] = useState(false);
 
   return (
@@ -40,19 +36,19 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="flex items-center justify-between h-16 gap-3">
           {/* Brand Logo & Tag */}
           <div className="flex items-center gap-3 shrink-0 min-w-0">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-sky-500 via-blue-500 to-cyan-400 flex items-center justify-center shadow-[0_6px_22px_-4px_rgba(14,165,233,0.52)] border border-white/55 glass-bevel shrink-0">
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-sky-500 via-blue-500 to-cyan-400 flex items-center justify-center shadow-[0_6px_22px_-4px_rgba(14,165,233,0.52)] border border-white/40 glass-bevel shrink-0">
               <Sparkles className="w-5 h-5 text-white" />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <span className="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+                <span className="text-lg sm:text-xl font-bold tracking-tight text-white">
                   LeadFlow
                 </span>
-                <span className="hidden sm:inline-flex px-2 py-0.5 text-[10px] font-semibold tracking-wider uppercase rounded-full bg-sky-500/14 text-sky-800 dark:text-sky-200 border border-sky-400/30">
+                <span className="hidden sm:inline-flex px-2 py-0.5 text-[10px] font-semibold tracking-wider uppercase rounded-full bg-sky-500/14 text-sky-200 border border-sky-400/30">
                   Enterprise CRM
                 </span>
               </div>
-              <p className="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+              <p className="hidden sm:block text-[11px] text-slate-400 font-medium">
                 Pipeline & Follow-up Velocity
               </p>
             </div>
@@ -61,56 +57,46 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Live KPI Stats Strip (Desktop View) */}
           <div className="hidden lg:flex items-center gap-1.5 glass-well border rounded-2xl px-3 py-1.5">
             <div className="flex items-center gap-2 px-2.5 py-0.5">
-              <Layers className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
+              <Layers className="w-3.5 h-3.5 text-slate-400" />
               <div className="flex flex-col">
-                <span className="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400 tracking-wider">Total</span>
-                <span className="text-xs font-bold text-slate-900 dark:text-white font-mono">{kpiStats.totalLeads}</span>
+                <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Total</span>
+                <span className="text-xs font-bold text-white font-mono">{kpiStats.totalLeads}</span>
               </div>
             </div>
 
-            <div className="h-6 w-px bg-slate-900/10 dark:bg-white/[0.08]" />
+            <div className="h-6 w-px bg-white/[0.08]" />
 
             <div className="flex items-center gap-2 px-2.5 py-0.5">
-              <Activity className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
+              <Activity className="w-3.5 h-3.5 text-blue-400" />
               <div className="flex flex-col">
-                <span className="text-[10px] uppercase font-bold text-blue-700/80 dark:text-blue-300/80 tracking-wider">Pipeline</span>
-                <span className="text-xs font-bold text-blue-600 dark:text-blue-400 font-mono">{kpiStats.inPipeline}</span>
+                <span className="text-[10px] uppercase font-bold text-blue-300/80 tracking-wider">Pipeline</span>
+                <span className="text-xs font-bold text-blue-400 font-mono">{kpiStats.inPipeline}</span>
               </div>
             </div>
 
-            <div className="h-6 w-px bg-slate-900/10 dark:bg-white/[0.08]" />
+            <div className="h-6 w-px bg-white/[0.08]" />
 
             <div className="flex items-center gap-2 px-2.5 py-0.5">
-              <Trophy className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+              <Trophy className="w-3.5 h-3.5 text-emerald-400" />
               <div className="flex flex-col">
-                <span className="text-[10px] uppercase font-bold text-emerald-700/80 dark:text-emerald-300/80 tracking-wider">Won</span>
-                <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 font-mono">{kpiStats.convertedWon}</span>
+                <span className="text-[10px] uppercase font-bold text-emerald-300/80 tracking-wider">Won</span>
+                <span className="text-xs font-bold text-emerald-400 font-mono">{kpiStats.convertedWon}</span>
               </div>
             </div>
 
-            <div className="h-6 w-px bg-slate-900/10 dark:bg-white/[0.08]" />
+            <div className="h-6 w-px bg-white/[0.08]" />
 
             <div className="flex items-center gap-2 px-2.5 py-0.5">
-              <TrendingUp className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+              <TrendingUp className="w-3.5 h-3.5 text-indigo-400" />
               <div className="flex flex-col">
-                <span className="text-[10px] uppercase font-bold text-indigo-700/80 dark:text-indigo-300/80 tracking-wider">Win Rate</span>
-                <span className="text-xs font-bold text-indigo-600 dark:text-indigo-300 font-mono">{kpiStats.conversionRate}%</span>
+                <span className="text-[10px] uppercase font-bold text-indigo-300/80 tracking-wider">Win Rate</span>
+                <span className="text-xs font-bold text-indigo-300 font-mono">{kpiStats.conversionRate}%</span>
               </div>
             </div>
           </div>
 
-          {/* Action Controls: Theme Toggle, Sync, Add Lead */}
+          {/* Action Controls: Sync, Add Lead */}
           <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className="w-9 h-9 rounded-full glass-pill-btn border flex items-center justify-center text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-300 motion-press cursor-pointer"
-              aria-label={theme === 'dark' ? 'Switch to Light Glass theme' : 'Switch to Dark Glass theme'}
-              title={theme === 'dark' ? 'Switch to Light Glass' : 'Switch to Dark Glass'}
-            >
-              {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            </button>
-
             <button
               onClick={() => {
                 setIsSyncing(true);
@@ -122,17 +108,15 @@ export const Navbar: React.FC<NavbarProps> = ({
               <RefreshCw
                 className={`w-3.5 h-3.5 ${
                   isSyncing
-                    ? 'animate-spin text-blue-600 dark:text-blue-400'
+                    ? 'animate-spin text-blue-400'
                     : isCloudConnected
-                    ? 'text-emerald-600 dark:text-emerald-400'
-                    : 'text-amber-600 dark:text-amber-400'
+                    ? 'text-emerald-400'
+                    : 'text-amber-400'
                 }`}
               />
               <span
                 className={`hidden sm:inline text-xs font-mono font-medium ${
-                  isCloudConnected
-                    ? 'text-emerald-700 dark:text-emerald-400'
-                    : 'text-amber-700 dark:text-amber-400'
+                  isCloudConnected ? 'text-emerald-400' : 'text-amber-400'
                 }`}
               >
                 {isSyncing ? 'Syncing...' : isCloudConnected ? 'Cloud Synced' : 'Offline'}
@@ -141,7 +125,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             <button
               onClick={onOpenAddModal}
-              className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 h-9 text-xs font-semibold text-white bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 border border-white/40 rounded-full glass-bevel shadow-[0_6px_20px_-4px_rgba(14,165,233,0.48)] motion-interactive cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 h-9 text-xs font-semibold text-white bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 border border-white/30 rounded-full glass-bevel shadow-[0_6px_20px_-4px_rgba(14,165,233,0.48)] motion-interactive cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span className="hidden sm:inline">Add Lead</span>
@@ -150,8 +134,8 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
         </div>
 
-        {/* Desktop iOS Segmented View Switcher */}
-        <div className="hidden md:flex items-center py-2.5 border-t border-slate-900/[0.06] dark:border-white/[0.06]">
+        {/* Desktop Segmented View Switcher */}
+        <div className="hidden md:flex items-center py-2.5 border-t border-white/[0.06]">
           <nav
             className="inline-flex items-center gap-1 p-1 rounded-full glass-segment-track"
             aria-label="Primary Views"
@@ -160,13 +144,13 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => setActiveView('dashboard')}
               className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold motion-interactive whitespace-nowrap cursor-pointer ${
                 activeView === 'dashboard'
-                  ? 'glass-segment-active text-slate-900 dark:text-white'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'glass-segment-active text-white'
+                  : 'text-slate-400 hover:text-white'
               }`}
             >
               <LayoutDashboard
                 className={`w-3.5 h-3.5 ${
-                  activeView === 'dashboard' ? 'text-blue-600 dark:text-blue-400' : ''
+                  activeView === 'dashboard' ? 'text-blue-400' : ''
                 }`}
               />
               <span>Dashboard</span>
@@ -177,13 +161,13 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => setActiveView('kanban')}
               className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold motion-interactive whitespace-nowrap cursor-pointer ${
                 activeView === 'kanban'
-                  ? 'glass-segment-active text-slate-900 dark:text-white'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'glass-segment-active text-white'
+                  : 'text-slate-400 hover:text-white'
               }`}
             >
               <KanbanSquare
                 className={`w-3.5 h-3.5 ${
-                  activeView === 'kanban' ? 'text-blue-600 dark:text-blue-400' : ''
+                  activeView === 'kanban' ? 'text-blue-400' : ''
                 }`}
               />
               <span>Kanban Board</span>
@@ -193,13 +177,13 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => setActiveView('actions')}
               className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold motion-interactive whitespace-nowrap cursor-pointer ${
                 activeView === 'actions'
-                  ? 'glass-segment-active text-slate-900 dark:text-white'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'glass-segment-active text-white'
+                  : 'text-slate-400 hover:text-white'
               }`}
             >
               <CalendarCheck2
                 className={`w-3.5 h-3.5 ${
-                  activeView === 'actions' ? 'text-amber-600 dark:text-amber-400' : 'text-amber-500 dark:text-amber-400/80'
+                  activeView === 'actions' ? 'text-amber-400' : 'text-amber-400/80'
                 }`}
               />
               <span>Actions for Today</span>
@@ -257,8 +241,8 @@ export const MobileTabBar: React.FC<MobileTabBarProps> = ({ activeView, setActiv
             onClick={() => setActiveView(item.id)}
             className={`relative flex-1 min-h-[48px] rounded-full flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold motion-interactive cursor-pointer ${
               isActive
-                ? 'glass-segment-active text-blue-600 dark:text-blue-300'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                ? 'glass-segment-active text-blue-300'
+                : 'text-slate-400 hover:text-white'
             }`}
           >
             <div className="relative">

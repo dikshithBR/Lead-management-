@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { LeadProvider, useLeadContext } from './context/LeadContext';
-import { ThemeProvider } from './context/ThemeContext';
 import { Navbar, MobileTabBar, ActiveView } from './components/Navbar';
 import { DashboardView } from './components/DashboardView';
 import { KanbanView } from './components/KanbanView';
@@ -44,7 +43,7 @@ const MainApp: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen liquid-canvas text-slate-900 dark:text-slate-100 flex flex-col font-sans">
+    <div className="min-h-screen liquid-canvas text-slate-100 flex flex-col font-sans">
       {/* Top Navbar */}
       <Navbar
         activeView={activeView}
@@ -104,11 +103,11 @@ const MainApp: React.FC = () => {
 
       <OfflineIndicator />
 
-      {/* Minimal Frosted Footer (padded on mobile to clear floating dock) */}
-      <footer className="border-t border-white/75 dark:border-sky-200/[0.12] py-4 pb-28 md:pb-4 bg-sky-50/48 dark:bg-[#060d1a]/60 backdrop-blur-2xl text-center text-xs text-slate-600 dark:text-slate-400">
+      {/* Minimal Dark Footer (padded on mobile to clear floating dock) */}
+      <footer className="border-t border-sky-200/[0.12] py-4 pb-28 md:pb-4 bg-[#060d1a]/72 text-center text-xs text-slate-400">
         <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
           <p>© 2026 LeadFlow CRM • High-Velocity Client Pipeline CRM</p>
-          <p className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+          <p className="font-mono text-[11px] text-slate-400">
             Offline-First Local Storage Engine
           </p>
         </div>
@@ -122,10 +121,8 @@ const MainApp: React.FC = () => {
 
 export default function App() {
   return (
-    <ThemeProvider>
-      <LeadProvider>
-        <MainApp />
-      </LeadProvider>
-    </ThemeProvider>
+    <LeadProvider>
+      <MainApp />
+    </LeadProvider>
   );
 }

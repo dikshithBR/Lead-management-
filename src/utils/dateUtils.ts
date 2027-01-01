@@ -453,24 +453,4 @@ export function formatWhatsAppUrl(
   return `https://api.whatsapp.com/send?phone=${cleanedDigits}`;
 }
 
-/**
- * Universal launcher to reliably open WhatsApp Business on Android, iOS, or Web
- */
-export function openWhatsApp(
-  phoneNumber: string,
-  clientName?: string,
-  venue?: string,
-  appType: WhatsAppType = 'business'
-): void {
-  if (typeof window === 'undefined') return;
-
-  const url = formatWhatsAppUrl(phoneNumber, clientName, venue, appType);
-
-  if (isAndroidDevice() || isIOSDevice()) {
-    window.location.href = url;
-  } else {
-    window.open(url, '_blank', 'noopener,noreferrer');
-  }
-}
-
 

@@ -38,37 +38,37 @@ const STAGE_CARD_META: Record<
   Inquired: {
     subtitle: 'Follow-up in 3 days',
     icon: <Inbox className="w-4 h-4" />,
-    accent: 'text-sky-600 dark:text-sky-400 bg-sky-500/12 border-sky-400/25',
+    accent: 'text-sky-400 bg-sky-500/12 border-sky-400/25',
     ring: 'hover:border-sky-400/60',
   },
   Trial: {
     subtitle: 'Follow-up in 1 day',
     icon: <Clock className="w-4 h-4" />,
-    accent: 'text-blue-600 dark:text-blue-400 bg-blue-500/12 border-blue-400/25',
+    accent: 'text-blue-400 bg-blue-500/12 border-blue-400/25',
     ring: 'hover:border-blue-400/60',
   },
   'Second Trial': {
     subtitle: 'Scheduled in 2 days',
     icon: <RotateCcw className="w-4 h-4" />,
-    accent: 'text-cyan-700 dark:text-cyan-300 bg-cyan-500/12 border-cyan-400/25',
+    accent: 'text-cyan-300 bg-cyan-500/12 border-cyan-400/25',
     ring: 'hover:border-cyan-400/60',
   },
   'Call on Custom Date': {
     subtitle: 'Pick exact call date',
     icon: <CalendarClock className="w-4 h-4" />,
-    accent: 'text-violet-600 dark:text-violet-400 bg-violet-500/12 border-violet-400/25',
+    accent: 'text-violet-400 bg-violet-500/12 border-violet-400/25',
     ring: 'hover:border-violet-400/60',
   },
   Converted: {
     subtitle: 'Deal won',
     icon: <Trophy className="w-4 h-4" />,
-    accent: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/12 border-emerald-400/25',
+    accent: 'text-emerald-400 bg-emerald-500/12 border-emerald-400/25',
     ring: 'hover:border-emerald-400/60',
   },
   Redundant: {
     subtitle: 'Closed / no response',
     icon: <Archive className="w-4 h-4" />,
-    accent: 'text-slate-600 dark:text-slate-300 bg-slate-500/12 border-slate-400/25',
+    accent: 'text-slate-300 bg-slate-500/12 border-slate-400/25',
     ring: 'hover:border-slate-400/60',
   },
 };
@@ -102,7 +102,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
   const [isPickingCustomDate, setIsPickingCustomDate] = useState(false);
   const [customCallDate, setCustomCallDate] = useState(offsetDateString(getTodayDateString(), 1));
 
-  // Custom Source / Venue creation state (used in Edit mode)
+  // Custom Source / Venue creation (used in Edit mode)
   const [isAddingSource, setIsAddingSource] = useState(false);
   const [newSourceName, setNewSourceName] = useState('');
   const [isAddingVenue, setIsAddingVenue] = useState(false);
@@ -149,9 +149,9 @@ export const LeadModal: React.FC<LeadModalProps> = ({
     setNewSourceName('');
     setNewVenueName('');
     setErrors({});
-  }, [leadToEdit, initialStage, isOpen]);
+  }, [leadToEdit, initialStage, isOpen, allSources, allVenues]);
 
-  // Focus active input smoothly on quick-add step changes
+  // Focus active input smoothly on step changes
   useEffect(() => {
     if (!isOpen || leadToEdit) return;
     const timer = window.setTimeout(() => {
@@ -171,8 +171,12 @@ export const LeadModal: React.FC<LeadModalProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
+  if (!isOpen) return null;
+
+  const today = getTodayDateString();
+
   // Keep stage options restricted to the 6 main stages for new leads;
-  // when editing an existing lead currently in a follow-up sub-stage, preserve its current stage option.
+  // when editing an existing lead currently in a follow-up sub-stage, preserve its current option.
   const stageOptions: PipelineStage[] =
     leadToEdit && !MAIN_PIPELINE_STAGES.includes(leadToEdit.stage)
       ? [leadToEdit.stage, ...MAIN_PIPELINE_STAGES]
@@ -182,10 +186,6 @@ export const LeadModal: React.FC<LeadModalProps> = ({
     leadToEdit && leadToEdit.venue && !allVenues.includes(leadToEdit.venue)
       ? [leadToEdit.venue, ...allVenues]
       : allVenues;
-
-  if (!isOpen) return null;
-
-  const today = getTodayDateString();
 
   // ---------------- Quick-Add 3-Step Handlers ----------------
   const validatePhoneStep = () => {
@@ -225,15 +225,6 @@ export const LeadModal: React.FC<LeadModalProps> = ({
 
   const saveQuickLead = async (chosenStage: PipelineStage, customDateOverride?: string) => {
     if (isSubmitting) return;
-    if (!validatePhoneStep()) {
-      setStep(1);
-      return;
-    }
-    if (!validateNameStep()) {
-      setStep(2);
-      return;
-    }
-
     setIsSubmitting(true);
     try {
       const rule = calculateTargetStageDeadline(chosenStage);
@@ -265,14 +256,13 @@ export const LeadModal: React.FC<LeadModalProps> = ({
       setIsPickingCustomDate(true);
       return;
     }
-    setIsPickingCustomDate(false);
     void saveQuickLead(chosenStage);
   };
 
   // ---------------- Full Edit Form Handlers ----------------
   const handleCreateCustomSource = async () => {
-    if (!newSourceName.trim()) return;
     const nameToSave = newSourceName.trim();
+    if (!nameToSave) return;
     await addCustomSource(nameToSave);
     setLeadSource(nameToSave);
     setNewSourceName('');
@@ -280,8 +270,8 @@ export const LeadModal: React.FC<LeadModalProps> = ({
   };
 
   const handleCreateCustomVenue = async () => {
-    if (!newVenueName.trim()) return;
     const nameToSave = newVenueName.trim();
+    if (!nameToSave) return;
     await addCustomVenue(nameToSave);
     setVenue(nameToSave);
     setNewVenueName('');
@@ -291,9 +281,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
   const validateEdit = () => {
     const errs: Record<string, string> = {};
     if (!name.trim()) errs.name = 'Lead name is required';
-    if (!phone.trim()) {
-      errs.phone = 'Phone number is required';
-    } else if (phone.replace(/\D/g, '').length < 5) {
+    if (!phone.trim() || phone.replace(/\D/g, '').length < 5) {
       errs.phone = 'Please provide a valid phone number with dial code';
     }
     if (!nextActionNote.trim()) errs.nextActionNote = 'Next action note is required';
@@ -305,7 +293,6 @@ export const LeadModal: React.FC<LeadModalProps> = ({
   const handleEditSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!leadToEdit || !validateEdit()) return;
-
     setIsSubmitting(true);
     try {
       await updateLead(leadToEdit.id, {
@@ -327,7 +314,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
   if (!leadToEdit) {
     return (
       <div
-        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/35 dark:bg-[#030712]/70 backdrop-blur-md overflow-y-auto motion-modal-backdrop"
+        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#030712]/70 backdrop-blur-md overflow-y-auto motion-modal-backdrop"
         role="dialog"
         aria-modal="true"
         aria-labelledby="quick-add-lead-title"
@@ -338,20 +325,20 @@ export const LeadModal: React.FC<LeadModalProps> = ({
           onClick={(e) => e.stopPropagation()}
         >
           {/* Minimal Header with 3-Step Progress */}
-          <div className="px-6 pt-5 pb-4 border-b border-slate-900/[0.06] dark:border-white/[0.08] glass-well">
+          <div className="px-6 pt-5 pb-4 border-b border-white/[0.08] glass-well">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-2xl bg-sky-500/15 border border-sky-400/35 flex items-center justify-center text-sky-600 dark:text-sky-300">
+                <div className="w-9 h-9 rounded-2xl bg-sky-500/15 border border-sky-400/35 flex items-center justify-center text-sky-300">
                   <Sparkles className="w-4 h-4" />
                 </div>
                 <div>
                   <h3
                     id="quick-add-lead-title"
-                    className="text-base font-bold text-slate-900 dark:text-white leading-tight"
+                    className="text-base font-bold text-white leading-tight"
                   >
                     Add New Lead
                   </h3>
-                  <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400 font-mono">
+                  <p className="text-[11px] font-medium text-slate-400 font-mono">
                     Step {step} of 3
                   </p>
                 </div>
@@ -359,7 +346,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="p-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-full hover:bg-slate-900/[0.06] dark:hover:bg-white/[0.08] motion-press cursor-pointer"
+                className="p-2 text-slate-400 hover:text-white rounded-full hover:bg-white/[0.08] motion-press cursor-pointer"
                 aria-label="Close"
               >
                 <X className="w-4 h-4" />
@@ -374,7 +361,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                   className={`h-1.5 rounded-full transition-opacity duration-200 ${
                     idx <= step
                       ? 'bg-gradient-to-r from-sky-500 to-blue-600 opacity-100'
-                      : 'bg-slate-900/10 dark:bg-white/10 opacity-70'
+                      : 'bg-white/10 opacity-70'
                   }`}
                 />
               ))}
@@ -392,15 +379,15 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                 <div>
                   <label
                     htmlFor="quick-lead-phone"
-                    className="block text-lg font-bold tracking-tight text-slate-900 dark:text-white"
+                    className="block text-lg font-bold tracking-tight text-white"
                   >
                     Phone number
                   </label>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                  <p className="text-xs text-slate-400 mt-1">
                     WhatsApp-ready number with country code if needed
                   </p>
                   <div className="relative mt-4">
-                    <Phone className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-sky-600 dark:text-sky-400" />
+                    <Phone className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-sky-400" />
                     <input
                       ref={phoneInputRef}
                       id="quick-lead-phone"
@@ -413,11 +400,11 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                         if (errors.phone) setErrors({});
                       }}
                       placeholder="+91 98765 43210"
-                      className="w-full h-12 pl-11 pr-4 glass-well border focus:border-sky-400 focus:ring-2 focus:ring-sky-500/35 rounded-2xl text-base font-medium text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 font-mono"
+                      className="w-full h-12 pl-11 pr-4 glass-well border focus:border-sky-400 focus:ring-2 focus:ring-sky-500/35 rounded-2xl text-base font-medium text-white placeholder-slate-500 font-mono"
                     />
                   </div>
                   {errors.phone && (
-                    <p className="text-xs font-medium text-rose-600 dark:text-rose-400 mt-2">
+                    <p className="text-xs font-medium text-rose-400 mt-2">
                       {errors.phone}
                     </p>
                   )}
@@ -427,7 +414,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                   <button
                     type="button"
                     onClick={onClose}
-                    className="h-11 px-4 text-xs font-semibold text-slate-700 dark:text-slate-300 glass-pill-btn border rounded-full motion-interactive cursor-pointer"
+                    className="h-11 px-4 text-xs font-semibold text-slate-300 hover:text-white glass-pill-btn border rounded-full motion-interactive cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -455,7 +442,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                       setErrors({});
                       setStep(1);
                     }}
-                    className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-sky-700 dark:text-sky-300 hover:underline mb-3 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-sky-300 hover:underline mb-3 cursor-pointer"
                   >
                     <Phone className="w-3 h-3" />
                     {phone.trim()}
@@ -463,15 +450,15 @@ export const LeadModal: React.FC<LeadModalProps> = ({
 
                   <label
                     htmlFor="quick-lead-name"
-                    className="block text-lg font-bold tracking-tight text-slate-900 dark:text-white"
+                    className="block text-lg font-bold tracking-tight text-white"
                   >
                     What&apos;s their name?
                   </label>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                  <p className="text-xs text-slate-400 mt-1">
                     Source and venue are auto-filled and can be updated anytime
                   </p>
                   <div className="relative mt-4">
-                    <UserIcon className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-sky-600 dark:text-sky-400" />
+                    <UserIcon className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-sky-400" />
                     <input
                       ref={nameInputRef}
                       id="quick-lead-name"
@@ -483,11 +470,11 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                         if (errors.name) setErrors({});
                       }}
                       placeholder="e.g. Jessica Sterling"
-                      className="w-full h-12 pl-11 pr-4 glass-well border focus:border-sky-400 focus:ring-2 focus:ring-sky-500/35 rounded-2xl text-base font-medium text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500"
+                      className="w-full h-12 pl-11 pr-4 glass-well border focus:border-sky-400 focus:ring-2 focus:ring-sky-500/35 rounded-2xl text-base font-medium text-white placeholder-slate-500"
                     />
                   </div>
                   {errors.name && (
-                    <p className="text-xs font-medium text-rose-600 dark:text-rose-400 mt-2">
+                    <p className="text-xs font-medium text-rose-400 mt-2">
                       {errors.name}
                     </p>
                   )}
@@ -500,7 +487,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                       setErrors({});
                       setStep(1);
                     }}
-                    className="h-11 px-4 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 glass-pill-btn border rounded-full motion-interactive cursor-pointer"
+                    className="h-11 px-4 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 hover:text-white glass-pill-btn border rounded-full motion-interactive cursor-pointer"
                   >
                     <ArrowLeft className="w-3.5 h-3.5" />
                     Back
@@ -519,17 +506,17 @@ export const LeadModal: React.FC<LeadModalProps> = ({
             {step === 3 && (
               <div key="quick-step-3" className="space-y-4 motion-view-enter">
                 <div>
-                  <div className="text-xs text-slate-500 dark:text-slate-400 mb-1.5 flex items-center gap-1.5 truncate">
-                    <span className="font-semibold text-slate-700 dark:text-slate-200 truncate">
+                  <div className="text-xs text-slate-400 mb-1.5 flex items-center gap-1.5 truncate">
+                    <span className="font-semibold text-slate-200 truncate">
                       {name.trim()}
                     </span>
                     <span aria-hidden="true">·</span>
                     <span className="font-mono shrink-0">{phone.trim()}</span>
                   </div>
-                  <h4 className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
+                  <h4 className="text-lg font-bold tracking-tight text-white">
                     Which stage are they in?
                   </h4>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  <p className="text-xs text-slate-400 mt-0.5">
                     Tap any stage to save immediately
                   </p>
                 </div>
@@ -546,12 +533,8 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                         type="button"
                         disabled={isSubmitting}
                         onClick={() => handleStageCardClick(s)}
-                        className={`group flex items-center gap-3 p-3 min-h-[58px] rounded-2xl glass-card border text-left motion-interactive cursor-pointer disabled:opacity-55 ${
-                          meta.ring
-                        } ${
-                          isSelected
-                            ? 'ring-2 ring-sky-400/70 border-sky-400/60'
-                            : ''
+                        className={`group flex items-center gap-3 p-3 min-h-[58px] rounded-2xl glass-card border text-left motion-interactive cursor-pointer disabled:opacity-55 ${meta.ring} ${
+                          isSelected ? 'ring-2 ring-sky-400/70 border-sky-400/60' : ''
                         }`}
                       >
                         <div
@@ -560,10 +543,10 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                           {meta.icon}
                         </div>
                         <div className="min-w-0">
-                          <div className="text-sm font-semibold text-slate-900 dark:text-white leading-snug truncate">
+                          <div className="text-sm font-semibold text-white leading-snug truncate">
                             {s}
                           </div>
-                          <div className="text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">
+                          <div className="text-[11px] text-slate-400 leading-tight truncate">
                             {meta.subtitle}
                           </div>
                         </div>
@@ -574,14 +557,14 @@ export const LeadModal: React.FC<LeadModalProps> = ({
 
                 {/* Inline custom call date picker (shown only when Call on Custom Date is picked) */}
                 {isPickingCustomDate && (
-                  <div className="p-4 rounded-2xl bg-violet-500/10 dark:bg-violet-950/35 border border-violet-400/35 space-y-3 motion-view-enter">
+                  <div className="p-4 rounded-2xl bg-violet-950/35 border border-violet-400/35 space-y-3 motion-view-enter">
                     <div className="flex items-center justify-between gap-2 flex-wrap">
                       <label
                         htmlFor="quick-custom-date"
-                        className="text-xs font-semibold text-violet-800 dark:text-violet-200 flex items-center gap-1.5"
+                        className="text-xs font-semibold text-violet-200 flex items-center gap-1.5"
                       >
-                        <Calendar className="w-3.5 h-3.5 text-violet-600 dark:text-violet-400" />
-                        Select call-back date
+                        <Calendar className="w-3.5 h-3.5 text-violet-400" />
+                        <span>Select call-back date</span>
                       </label>
                       <div className="flex items-center gap-1">
                         {[
@@ -600,7 +583,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                               className={`text-[10px] font-semibold px-2.5 py-1 rounded-full border motion-interactive cursor-pointer ${
                                 active
                                   ? 'bg-violet-600 text-white border-violet-400'
-                                  : 'glass-pill-btn text-slate-700 dark:text-slate-300'
+                                  : 'glass-pill-btn text-slate-300 hover:text-white'
                               }`}
                             >
                               {preset.label}
@@ -616,7 +599,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                         type="date"
                         value={customCallDate}
                         onChange={(e) => setCustomCallDate(e.target.value)}
-                        className="flex-1 h-10 px-3 glass-well border border-violet-400/40 focus:border-violet-400 focus:ring-1 focus:ring-violet-500 rounded-xl text-sm text-slate-900 dark:text-white font-mono"
+                        className="flex-1 h-10 px-3 glass-well border border-violet-400/40 focus:border-violet-400 focus:ring-1 focus:ring-violet-500 rounded-xl text-sm text-white font-mono"
                       />
                       <button
                         type="button"
@@ -630,7 +613,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                   </div>
                 )}
 
-                <div className="flex items-center justify-between pt-2 border-t border-slate-900/[0.06] dark:border-white/[0.08]">
+                <div className="flex items-center justify-between pt-2 border-t border-white/[0.08]">
                   <button
                     type="button"
                     disabled={isSubmitting}
@@ -638,16 +621,15 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                       setIsPickingCustomDate(false);
                       setStep(2);
                     }}
-                    className="h-10 px-4 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 glass-pill-btn border rounded-full motion-interactive cursor-pointer disabled:opacity-50"
+                    className="h-10 px-4 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 hover:text-white glass-pill-btn border rounded-full motion-interactive cursor-pointer disabled:opacity-50"
                   >
                     <ArrowLeft className="w-3.5 h-3.5" />
                     Back
                   </button>
                   <button
                     type="button"
-                    disabled={isSubmitting}
                     onClick={onClose}
-                    className="text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white px-2 py-1 cursor-pointer"
+                    className="text-xs font-medium text-slate-400 hover:text-white px-2 py-1 cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -663,7 +645,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
   // ---------------- Render: Full Edit Lead Form ----------------
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/35 dark:bg-[#030712]/70 backdrop-blur-md overflow-y-auto motion-modal-backdrop"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#030712]/70 backdrop-blur-md overflow-y-auto motion-modal-backdrop"
       role="dialog"
       aria-modal="true"
       onClick={onClose}
@@ -673,16 +655,14 @@ export const LeadModal: React.FC<LeadModalProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-900/[0.07] dark:border-white/[0.08] glass-well">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-white/[0.08] glass-well">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-2xl bg-sky-500/15 border border-sky-400/35 flex items-center justify-center text-sky-600 dark:text-sky-300">
+            <div className="w-9 h-9 rounded-2xl bg-sky-500/15 border border-sky-400/35 flex items-center justify-center text-sky-300">
               <Sparkles className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                Edit Lead Profile
-              </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <h3 className="text-base font-bold text-white">Edit Lead Profile</h3>
+              <p className="text-xs text-slate-400">
                 Update details, source, venue, stage, and action deadline
               </p>
             </div>
@@ -690,56 +670,56 @@ export const LeadModal: React.FC<LeadModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-full hover:bg-slate-900/[0.06] dark:hover:bg-white/[0.08] motion-press cursor-pointer"
+            className="p-2 text-slate-400 hover:text-white rounded-full hover:bg-white/[0.08] motion-press cursor-pointer"
             aria-label="Close"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Form Body */}
+        {/* Body */}
         <form onSubmit={handleEditSubmit} className="p-6 space-y-4">
-          {/* Row 1: Name and Phone */}
+          {/* Row 1: Name & Phone */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                Client Name <span className="text-rose-500 dark:text-rose-400">*</span>
+              <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                Client Name <span className="text-rose-400">*</span>
               </label>
               <div className="relative">
-                <UserIcon className="w-4 h-4 absolute left-3 top-2.5 text-slate-400" />
+                <UserIcon className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
                 <input
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Jessica Sterling"
-                  className="w-full pl-9 pr-3 py-2 glass-well border focus:border-sky-400 focus:ring-1 focus:ring-sky-500 rounded-2xl text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500"
+                  className="w-full pl-9 pr-3 py-2 glass-well border focus:border-sky-400 focus:ring-1 focus:ring-sky-500 rounded-2xl text-sm text-white placeholder-slate-500"
                 />
               </div>
-              {errors.name && <p className="text-xs text-rose-600 dark:text-rose-400 mt-1">{errors.name}</p>}
+              {errors.name && <p className="text-xs text-rose-400 mt-1">{errors.name}</p>}
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                Phone Number (WhatsApp Ready) <span className="text-rose-500 dark:text-rose-400">*</span>
+              <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                Phone Number (WhatsApp Ready) <span className="text-rose-400">*</span>
               </label>
               <div className="relative">
-                <Phone className="w-4 h-4 absolute left-3 top-2.5 text-slate-400" />
+                <Phone className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
                 <input
-                  type="text"
+                  type="tel"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+1 (555) 234-5678"
-                  className="w-full pl-9 pr-3 py-2 glass-well border focus:border-sky-400 focus:ring-1 focus:ring-sky-500 rounded-2xl text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500"
+                  className="w-full pl-9 pr-3 py-2 glass-well border focus:border-sky-400 focus:ring-1 focus:ring-sky-500 rounded-2xl text-sm text-white placeholder-slate-500 font-mono"
                 />
               </div>
-              {errors.phone && <p className="text-xs text-rose-600 dark:text-rose-400 mt-1">{errors.phone}</p>}
+              {errors.phone && <p className="text-xs text-rose-400 mt-1">{errors.phone}</p>}
             </div>
           </div>
 
-          {/* Row 2: Stage */}
+          {/* Row 2: Pipeline Stage */}
           <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-              Pipeline Stage <span className="text-rose-500 dark:text-rose-400">*</span>
+            <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+              Pipeline Stage
             </label>
             <select
               value={stage}
@@ -754,19 +734,24 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                 } else {
                   const rule = calculateTargetStageDeadline(newS);
                   setActionDueDate(rule.dueDateStr);
-                  if (!nextActionNote || nextActionNote.includes('Initial discovery') || nextActionNote.includes('follow-up') || nextActionNote.includes('trial')) {
+                  if (
+                    !nextActionNote ||
+                    nextActionNote.includes('Initial discovery') ||
+                    nextActionNote.includes('follow-up') ||
+                    nextActionNote.includes('trial')
+                  ) {
                     setNextActionNote(rule.note);
                   }
                 }
               }}
-              className={`w-full px-3.5 py-2 glass-well border focus:ring-1 rounded-2xl text-sm text-slate-900 dark:text-white cursor-pointer ${
+              className={`w-full px-3.5 py-2 glass-well border focus:ring-1 rounded-2xl text-sm text-white cursor-pointer ${
                 stage === 'Call on Custom Date'
                   ? 'border-violet-500/50 focus:border-violet-400 focus:ring-violet-500'
                   : 'focus:border-sky-400 focus:ring-sky-500'
               }`}
             >
               {stageOptions.map((s) => (
-                <option key={s} value={s} className="bg-white text-slate-900 dark:bg-[#0f1b35] dark:text-white">
+                <option key={s} value={s} className="bg-[#0f1b35] text-white">
                   {s}
                 </option>
               ))}
@@ -774,13 +759,13 @@ export const LeadModal: React.FC<LeadModalProps> = ({
           </div>
 
           {stage === 'Call on Custom Date' && (
-            <div className="p-3 bg-violet-500/10 dark:bg-violet-950/30 border border-violet-400/30 rounded-2xl space-y-1">
-              <div className="flex items-center gap-2 text-violet-700 dark:text-violet-300 text-xs font-semibold">
-                <Calendar className="w-3.5 h-3.5 text-violet-600 dark:text-violet-400" />
+            <div className="p-3 bg-violet-950/30 border border-violet-400/30 rounded-2xl space-y-1">
+              <div className="flex items-center gap-2 text-violet-300 text-xs font-semibold">
+                <Calendar className="w-3.5 h-3.5 text-violet-400" />
                 <span>Client Requested Custom Call Date</span>
               </div>
-              <p className="text-[11px] text-slate-600 dark:text-slate-400">
-                Please pick the exact date below the client requested for the follow-up call.
+              <p className="text-[11px] text-slate-400">
+                Please pick the exact date below that the client requested for the follow-up call.
               </p>
             </div>
           )}
@@ -788,65 +773,69 @@ export const LeadModal: React.FC<LeadModalProps> = ({
           {/* Row 3: Next Action Deadline & Quick Preset Buttons */}
           <div>
             <div className="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                Next Action Deadline <span className="text-rose-500 dark:text-rose-400">*</span>
+              <label className="block text-xs font-semibold text-slate-300">
+                Next Action Deadline <span className="text-rose-400">*</span>
               </label>
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => setActionDueDate(today)}
-                  className="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-sky-500/12 text-sky-700 dark:text-sky-300 hover:bg-sky-500/20 border border-sky-500/25 motion-interactive cursor-pointer"
+                  className="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-sky-500/12 text-sky-300 hover:bg-sky-500/20 border border-sky-500/25 motion-interactive cursor-pointer"
                 >
                   Today
                 </button>
                 <button
                   type="button"
                   onClick={() => setActionDueDate(offsetDateString(today, 1))}
-                  className="text-[10px] font-semibold px-2.5 py-0.5 rounded-full glass-pill-btn text-slate-700 dark:text-slate-300 border motion-interactive cursor-pointer"
+                  className="text-[10px] font-semibold px-2.5 py-0.5 rounded-full glass-pill-btn border text-slate-300 hover:text-white motion-interactive cursor-pointer"
                 >
                   Tomorrow
                 </button>
                 <button
                   type="button"
                   onClick={() => setActionDueDate(offsetDateString(today, 3))}
-                  className="text-[10px] font-semibold px-2.5 py-0.5 rounded-full glass-pill-btn text-slate-700 dark:text-slate-300 border motion-interactive cursor-pointer"
+                  className="text-[10px] font-semibold px-2.5 py-0.5 rounded-full glass-pill-btn border text-slate-300 hover:text-white motion-interactive cursor-pointer"
                 >
                   +3 Days
                 </button>
                 <button
                   type="button"
                   onClick={() => setActionDueDate(offsetDateString(today, 7))}
-                  className="text-[10px] font-semibold px-2.5 py-0.5 rounded-full glass-pill-btn text-slate-700 dark:text-slate-300 border motion-interactive cursor-pointer"
+                  className="text-[10px] font-semibold px-2.5 py-0.5 rounded-full glass-pill-btn border text-slate-300 hover:text-white motion-interactive cursor-pointer"
                 >
                   +1 Week
                 </button>
               </div>
             </div>
             <div className="relative">
-              <Calendar className="w-4 h-4 absolute left-3 top-2.5 text-slate-400" />
+              <Calendar className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
               <input
                 type="date"
                 value={actionDueDate}
                 onChange={(e) => setActionDueDate(e.target.value)}
-                className="w-full pl-9 pr-3 py-2 glass-well border focus:border-sky-400 focus:ring-1 focus:ring-sky-500 rounded-2xl text-sm text-slate-900 dark:text-white font-mono"
+                className="w-full pl-9 pr-3 py-2 glass-well border focus:border-sky-400 focus:ring-1 focus:ring-sky-500 rounded-2xl text-sm text-white font-mono"
               />
             </div>
-            {errors.actionDueDate && <p className="text-xs text-rose-600 dark:text-rose-400 mt-1">{errors.actionDueDate}</p>}
+            {errors.actionDueDate && (
+              <p className="text-xs text-rose-400 mt-1">{errors.actionDueDate}</p>
+            )}
           </div>
 
           {/* Row 4: Next Action Note */}
           <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-              Next Action Description / Task <span className="text-rose-500 dark:text-rose-400">*</span>
+            <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+              Action Description / Task Note <span className="text-rose-400">*</span>
             </label>
             <textarea
               rows={2}
               value={nextActionNote}
               onChange={(e) => setNextActionNote(e.target.value)}
-              placeholder="e.g. Call to discuss customized venue package terms and send calendar invite."
-              className="w-full px-3.5 py-2 glass-well border focus:border-sky-400 focus:ring-1 focus:ring-sky-500 rounded-2xl text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 resize-none"
+              placeholder="e.g. Call client to discuss customized venue package terms and send calendar invite."
+              className="w-full px-3.5 py-2 glass-well border focus:border-sky-400 focus:ring-1 focus:ring-sky-500 rounded-2xl text-sm text-white placeholder-slate-500 resize-none"
             />
-            {errors.nextActionNote && <p className="text-xs text-rose-600 dark:text-rose-400 mt-1">{errors.nextActionNote}</p>}
+            {errors.nextActionNote && (
+              <p className="text-xs text-rose-400 mt-1">{errors.nextActionNote}</p>
+            )}
           </div>
 
           {/* Row 5: Venue & Lead Source with On-The-Fly Creation */}
@@ -854,22 +843,21 @@ export const LeadModal: React.FC<LeadModalProps> = ({
             {/* Venue Dropdown / Creator */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
-                  Venue Location
+                <label className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
+                  <MapPin className="w-3.5 h-3.5 text-sky-400" />
+                  <span>Venue Location</span>
                 </label>
                 {!isAddingVenue && (
                   <button
                     type="button"
                     onClick={() => setIsAddingVenue(true)}
-                    className="text-[10px] text-sky-700 dark:text-sky-300 hover:underline flex items-center gap-0.5 font-semibold cursor-pointer"
+                    className="text-[10px] font-medium text-sky-300 hover:underline flex items-center gap-0.5 cursor-pointer"
                   >
                     <Plus className="w-3 h-3" />
-                    New Venue
+                    <span>New</span>
                   </button>
                 )}
               </div>
-
               {isAddingVenue ? (
                 <div className="flex items-center gap-1.5">
                   <input
@@ -877,7 +865,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                     value={newVenueName}
                     onChange={(e) => setNewVenueName(e.target.value)}
                     placeholder="Enter new venue name..."
-                    className="flex-1 px-3 py-1.5 glass-well border border-sky-400/50 rounded-2xl text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500"
+                    className="flex-1 px-3 py-1.5 glass-well border border-sky-400/50 rounded-2xl text-xs text-white placeholder-slate-500"
                     autoFocus
                   />
                   <button
@@ -886,7 +874,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                     className="px-3 py-1.5 bg-sky-600 hover:bg-sky-500 text-white rounded-full text-xs font-semibold flex items-center gap-1 glass-bevel motion-interactive cursor-pointer"
                   >
                     <Check className="w-3.5 h-3.5" />
-                    Save
+                    <span>Save</span>
                   </button>
                   <button
                     type="button"
@@ -894,7 +882,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                       setIsAddingVenue(false);
                       setNewVenueName('');
                     }}
-                    className="p-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 motion-press cursor-pointer"
+                    className="p-1.5 text-slate-400 hover:text-slate-200 motion-press cursor-pointer"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -909,19 +897,19 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                       setVenue(e.target.value);
                     }
                   }}
-                  className="w-full px-3.5 py-2 glass-well border focus:border-sky-400 focus:ring-1 focus:ring-sky-500 rounded-2xl text-sm text-slate-900 dark:text-white cursor-pointer"
+                  className="w-full px-3.5 py-2 glass-well border focus:border-sky-400 focus:ring-1 focus:ring-sky-500 rounded-2xl text-sm text-white cursor-pointer"
                 >
                   {venueOptions.length === 0 && (
-                    <option value="" className="bg-white text-slate-500 dark:bg-[#0f1b35]">
+                    <option value="" className="bg-[#0f1b35] text-slate-300">
                       Select or add a venue...
                     </option>
                   )}
                   {venueOptions.map((v) => (
-                    <option key={v} value={v} className="bg-white text-slate-900 dark:bg-[#0f1b35] dark:text-white">
+                    <option key={v} value={v} className="bg-[#0f1b35] text-white">
                       {v}
                     </option>
                   ))}
-                  <option value="__add_new__" className="bg-sky-50 text-sky-700 dark:bg-[#18274b] dark:text-sky-300 font-semibold">
+                  <option value="__add_new__" className="bg-[#18274b] text-sky-300 font-semibold">
                     + Add Custom Venue...
                   </option>
                 </select>
@@ -931,22 +919,21 @@ export const LeadModal: React.FC<LeadModalProps> = ({
             {/* Lead Source Dropdown / Creator */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-                  <Tag className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
-                  Lead Source
+                <label className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
+                  <Tag className="w-3.5 h-3.5 text-sky-400" />
+                  <span>Lead Source</span>
                 </label>
                 {!isAddingSource && (
                   <button
                     type="button"
                     onClick={() => setIsAddingSource(true)}
-                    className="text-[10px] text-sky-700 dark:text-sky-300 hover:underline flex items-center gap-0.5 font-semibold cursor-pointer"
+                    className="text-[10px] font-medium text-sky-300 hover:underline flex items-center gap-0.5 cursor-pointer"
                   >
                     <Plus className="w-3 h-3" />
-                    New Source
+                    <span>New</span>
                   </button>
                 )}
               </div>
-
               {isAddingSource ? (
                 <div className="flex items-center gap-1.5">
                   <input
@@ -954,7 +941,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                     value={newSourceName}
                     onChange={(e) => setNewSourceName(e.target.value)}
                     placeholder="Enter new lead source..."
-                    className="flex-1 px-3 py-1.5 glass-well border border-sky-400/50 rounded-2xl text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500"
+                    className="flex-1 px-3 py-1.5 glass-well border border-sky-400/50 rounded-2xl text-xs text-white placeholder-slate-500"
                     autoFocus
                   />
                   <button
@@ -963,7 +950,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                     className="px-3 py-1.5 bg-sky-600 hover:bg-sky-500 text-white rounded-full text-xs font-semibold flex items-center gap-1 glass-bevel motion-interactive cursor-pointer"
                   >
                     <Check className="w-3.5 h-3.5" />
-                    Save
+                    <span>Save</span>
                   </button>
                   <button
                     type="button"
@@ -971,7 +958,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                       setIsAddingSource(false);
                       setNewSourceName('');
                     }}
-                    className="p-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 motion-press cursor-pointer"
+                    className="p-1.5 text-slate-400 hover:text-slate-200 motion-press cursor-pointer"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -986,14 +973,14 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                       setLeadSource(e.target.value);
                     }
                   }}
-                  className="w-full px-3.5 py-2 glass-well border focus:border-sky-400 focus:ring-1 focus:ring-sky-500 rounded-2xl text-sm text-slate-900 dark:text-white cursor-pointer"
+                  className="w-full px-3.5 py-2 glass-well border focus:border-sky-400 focus:ring-1 focus:ring-sky-500 rounded-2xl text-sm text-white cursor-pointer"
                 >
                   {allSources.map((s) => (
-                    <option key={s} value={s} className="bg-white text-slate-900 dark:bg-[#0f1b35] dark:text-white">
+                    <option key={s} value={s} className="bg-[#0f1b35] text-white">
                       {s}
                     </option>
                   ))}
-                  <option value="__add_new__" className="bg-sky-50 text-sky-700 dark:bg-[#18274b] dark:text-sky-300 font-semibold">
+                  <option value="__add_new__" className="bg-[#18274b] text-sky-300 font-semibold">
                     + Add Custom Source...
                   </option>
                 </select>
@@ -1002,19 +989,19 @@ export const LeadModal: React.FC<LeadModalProps> = ({
           </div>
 
           {/* Footer actions */}
-          <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-slate-900/[0.07] dark:border-white/[0.08]">
+          <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-white/[0.08]">
             <button
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white glass-pill-btn border rounded-full motion-interactive cursor-pointer"
+              className="px-4 py-2 text-xs font-medium text-slate-300 hover:text-white glass-pill-btn border rounded-full motion-interactive cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-5 py-2 text-xs font-semibold text-white bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 border border-white/40 rounded-full glass-bevel shadow-[0_6px_20px_-4px_rgba(14,165,233,0.48)] motion-interactive disabled:opacity-50 cursor-pointer"
+              className="px-5 py-2 text-xs font-semibold text-white bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 border border-white/30 rounded-full glass-bevel shadow-[0_6px_20px_-4px_rgba(14,165,233,0.48)] motion-interactive disabled:opacity-50 cursor-pointer"
             >
               {isSubmitting ? 'Saving...' : 'Save Changes'}
             </button>

@@ -52,7 +52,6 @@ interface LeadContextType {
   addLead: (lead: Omit<Lead, 'id' | 'createdAt' | 'updatedAt' | 'ownerId'>) => Promise<string>;
   updateLead: (id: string, updates: Partial<Lead>) => Promise<void>;
   deleteLead: (id: string) => Promise<void>;
-  clearAllLeads: ( ) => Promise<void>;
 
   // Fast Actions
   markActionDone: (id: string) => Promise<void>;
@@ -505,25 +504,6 @@ export const LeadProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
-  // Clear All Leads
-  const clearAllLeads = async () => {
-    setLeads([]);
-    localStorage.setItem(LOCAL_STORAGE_LEADS_KEY, JSON.stringify([]));
-    try {
-      const snapshot = await getDocs(collection(db, 'leads'));
-      if (!snapshot.empty) {
-        const batch = writeBatch(db);
-        snapshot.forEach((docSnap) => {
-          batch.delete(docSnap.ref);
-        });
-        await batch.commit();
-      }
-      showToast('info', 'Leads Cleared', 'All leads have been removed.');
-    } catch (err) {
-      console.warn('Error clearing leads:', err);
-    }
-  };
-
   // Mark Action Done with multi-track automated workflow progression:
   // - Inquired / Completed: Follow-up 1 (+3d) -> Follow-up 2 (+2d) -> Follow-up 3 (+2d) -> Due Today awaiting manual Redundant
   // - 1st Trial: Trial -> 1st follow-up (+1d) -> 2nd follow-up (+2d) -> wait 2d -> manual push to Redundant
@@ -874,7 +854,6 @@ export const LeadProvider: React.FC<{ children: React.ReactNode }> = ({ children
         addLead,
         updateLead,
         deleteLead,
-        clearAllLeads,
         markActionDone,
         rescheduleLead,
         changeStage,

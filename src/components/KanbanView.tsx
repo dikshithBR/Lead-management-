@@ -74,8 +74,8 @@ const MAIN_COLUMNS: MainColumnConfig[] = [
     title: 'Inquired',
     boardTitle: 'Inquired Follow-up Board',
     description: '3-step inquiry follow-up sequence (+3d, +2d, +2d) before manual Redundant',
-    accent: 'border-blue-500/25 text-blue-700 dark:text-blue-400 bg-blue-500/12',
-    dot: 'bg-blue-500 dark:bg-blue-400',
+    accent: 'border-blue-500/25 text-blue-400 bg-blue-500/12',
+    dot: 'bg-blue-400',
     matchesLead: (l) => l.stage === 'Inquired' || l.stage === 'Completed',
     subStages: [
       {
@@ -84,9 +84,9 @@ const MAIN_COLUMNS: MainColumnConfig[] = [
         shortLabel: '1st Follow-up (+3d)',
         targetStage: 'Inquired',
         outreachStep: 1,
-        dotColor: 'bg-blue-500 dark:bg-blue-400',
-        accentClass: 'border-blue-500/25 text-blue-700 dark:text-blue-300 bg-blue-500/12',
-        badgeClass: 'bg-blue-500/12 text-blue-700 dark:text-blue-300 border-blue-500/25',
+        dotColor: 'bg-blue-400',
+        accentClass: 'border-blue-500/25 text-blue-300 bg-blue-500/12',
+        badgeClass: 'bg-blue-500/12 text-blue-300 border-blue-500/25',
         matches: (l) =>
           (l.stage === 'Inquired' || l.stage === 'Completed') &&
           (!l.outreachStep || l.outreachStep === 1),
@@ -97,9 +97,9 @@ const MAIN_COLUMNS: MainColumnConfig[] = [
         shortLabel: '2nd Follow-up (+2d)',
         targetStage: 'Inquired',
         outreachStep: 2,
-        dotColor: 'bg-sky-500 dark:bg-sky-400',
-        accentClass: 'border-sky-500/25 text-sky-700 dark:text-sky-300 bg-sky-500/12',
-        badgeClass: 'bg-sky-500/12 text-sky-700 dark:text-sky-300 border-sky-500/25',
+        dotColor: 'bg-sky-400',
+        accentClass: 'border-sky-500/25 text-sky-300 bg-sky-500/12',
+        badgeClass: 'bg-sky-500/12 text-sky-300 border-sky-500/25',
         matches: (l) =>
           (l.stage === 'Inquired' || l.stage === 'Completed') && l.outreachStep === 2,
       },
@@ -109,9 +109,9 @@ const MAIN_COLUMNS: MainColumnConfig[] = [
         shortLabel: '3rd Follow-up (+2d)',
         targetStage: 'Inquired',
         outreachStep: 3,
-        dotColor: 'bg-indigo-500 dark:bg-indigo-400',
-        accentClass: 'border-indigo-500/25 text-indigo-700 dark:text-indigo-300 bg-indigo-500/12',
-        badgeClass: 'bg-indigo-500/12 text-indigo-700 dark:text-indigo-300 border-indigo-500/25',
+        dotColor: 'bg-indigo-400',
+        accentClass: 'border-indigo-500/25 text-indigo-300 bg-indigo-500/12',
+        badgeClass: 'bg-indigo-500/12 text-indigo-300 border-indigo-500/25',
         matches: (l) =>
           (l.stage === 'Inquired' || l.stage === 'Completed') && l.outreachStep === 3,
       },
@@ -121,9 +121,9 @@ const MAIN_COLUMNS: MainColumnConfig[] = [
         shortLabel: 'Awaiting Redundant',
         targetStage: 'Inquired',
         outreachStep: 4,
-        dotColor: 'bg-rose-500 dark:bg-rose-400',
-        accentClass: 'border-rose-500/25 text-rose-700 dark:text-rose-300 bg-rose-500/12',
-        badgeClass: 'bg-rose-500/12 text-rose-700 dark:text-rose-300 border-rose-500/25',
+        dotColor: 'bg-rose-400',
+        accentClass: 'border-rose-500/25 text-rose-300 bg-rose-500/12',
+        badgeClass: 'bg-rose-500/12 text-rose-300 border-rose-500/25',
         matches: (l) =>
           (l.stage === 'Inquired' || l.stage === 'Completed') && l.outreachStep === 4,
       },
@@ -134,8 +134,8 @@ const MAIN_COLUMNS: MainColumnConfig[] = [
     title: 'Trial',
     boardTitle: '1st Trial Follow-up Board',
     description: '1st Trial session followed by 1st Follow-up (+1d) and 2nd Follow-up (+2d)',
-    accent: 'border-cyan-500/25 text-cyan-700 dark:text-cyan-400 bg-cyan-500/12',
-    dot: 'bg-cyan-500 dark:bg-cyan-400',
+    accent: 'border-cyan-500/25 text-cyan-400 bg-cyan-500/12',
+    dot: 'bg-cyan-400',
     matchesLead: (l) =>
       l.stage === 'Trial' ||
       l.stage === 'First Follow-up' ||
@@ -146,9 +146,9 @@ const MAIN_COLUMNS: MainColumnConfig[] = [
         label: '1st Trial Session',
         shortLabel: '1st Trial',
         targetStage: 'Trial',
-        dotColor: 'bg-cyan-500 dark:bg-cyan-400',
-        accentClass: 'border-cyan-500/25 text-cyan-700 dark:text-cyan-300 bg-cyan-500/12',
-        badgeClass: 'bg-cyan-500/12 text-cyan-700 dark:text-cyan-300 border-cyan-500/25',
+        dotColor: 'bg-cyan-400',
+        accentClass: 'border-cyan-500/25 text-cyan-300 bg-cyan-500/12',
+        badgeClass: 'bg-cyan-500/12 text-cyan-300 border-cyan-500/25',
         matches: (l) => l.stage === 'Trial',
       },
       {
@@ -156,9 +156,9 @@ const MAIN_COLUMNS: MainColumnConfig[] = [
         label: '1st Follow-up (+1d)',
         shortLabel: '1st Follow-up (+1d)',
         targetStage: 'First Follow-up',
-        dotColor: 'bg-indigo-500 dark:bg-indigo-400',
-        accentClass: 'border-indigo-500/25 text-indigo-700 dark:text-indigo-300 bg-indigo-500/12',
-        badgeClass: 'bg-indigo-500/12 text-indigo-700 dark:text-indigo-300 border-indigo-500/25',
+        dotColor: 'bg-indigo-400',
+        accentClass: 'border-indigo-500/25 text-indigo-300 bg-indigo-500/12',
+        badgeClass: 'bg-indigo-500/12 text-indigo-300 border-indigo-500/25',
         matches: (l) => l.stage === 'First Follow-up',
       },
       {
@@ -166,9 +166,9 @@ const MAIN_COLUMNS: MainColumnConfig[] = [
         label: '2nd Follow-up (+2d)',
         shortLabel: '2nd Follow-up (+2d)',
         targetStage: 'Second Follow-up',
-        dotColor: 'bg-purple-500 dark:bg-purple-400',
-        accentClass: 'border-purple-500/25 text-purple-700 dark:text-purple-300 bg-purple-500/12',
-        badgeClass: 'bg-purple-500/12 text-purple-700 dark:text-purple-300 border-purple-500/25',
+        dotColor: 'bg-purple-400',
+        accentClass: 'border-purple-500/25 text-purple-300 bg-purple-500/12',
+        badgeClass: 'bg-purple-500/12 text-purple-300 border-purple-500/25',
         matches: (l) => l.stage === 'Second Follow-up',
       },
     ],
@@ -178,8 +178,8 @@ const MAIN_COLUMNS: MainColumnConfig[] = [
     title: '2nd Trial',
     boardTitle: '2nd Trial Follow-up Board',
     description: '2nd Trial session followed by 3rd Follow-up (+1d) and 4th Follow-up (+1d)',
-    accent: 'border-amber-500/25 text-amber-700 dark:text-amber-400 bg-amber-500/12',
-    dot: 'bg-amber-500 dark:bg-amber-400',
+    accent: 'border-amber-500/25 text-amber-400 bg-amber-500/12',
+    dot: 'bg-amber-400',
     matchesLead: (l) =>
       l.stage === 'Second Trial' ||
       l.stage === 'Third Follow-up' ||
@@ -190,9 +190,9 @@ const MAIN_COLUMNS: MainColumnConfig[] = [
         label: '2nd Trial Session',
         shortLabel: '2nd Trial',
         targetStage: 'Second Trial',
-        dotColor: 'bg-amber-500 dark:bg-amber-400',
-        accentClass: 'border-amber-500/25 text-amber-700 dark:text-amber-300 bg-amber-500/12',
-        badgeClass: 'bg-amber-500/12 text-amber-700 dark:text-amber-300 border-amber-500/25',
+        dotColor: 'bg-amber-400',
+        accentClass: 'border-amber-500/25 text-amber-300 bg-amber-500/12',
+        badgeClass: 'bg-amber-500/12 text-amber-300 border-amber-500/25',
         matches: (l) => l.stage === 'Second Trial',
       },
       {
@@ -200,9 +200,9 @@ const MAIN_COLUMNS: MainColumnConfig[] = [
         label: '3rd Follow-up (+1d)',
         shortLabel: '3rd Follow-up (+1d)',
         targetStage: 'Third Follow-up',
-        dotColor: 'bg-teal-500 dark:bg-teal-400',
-        accentClass: 'border-teal-500/25 text-teal-700 dark:text-teal-300 bg-teal-500/12',
-        badgeClass: 'bg-teal-500/12 text-teal-700 dark:text-teal-300 border-teal-500/25',
+        dotColor: 'bg-teal-400',
+        accentClass: 'border-teal-500/25 text-teal-300 bg-teal-500/12',
+        badgeClass: 'bg-teal-500/12 text-teal-300 border-teal-500/25',
         matches: (l) => l.stage === 'Third Follow-up',
       },
       {
@@ -210,9 +210,9 @@ const MAIN_COLUMNS: MainColumnConfig[] = [
         label: '4th Follow-up (+1d)',
         shortLabel: '4th Follow-up (+1d)',
         targetStage: 'Fourth Follow-up',
-        dotColor: 'bg-sky-500 dark:bg-sky-400',
-        accentClass: 'border-sky-500/25 text-sky-700 dark:text-sky-300 bg-sky-500/12',
-        badgeClass: 'bg-sky-500/12 text-sky-700 dark:text-sky-300 border-sky-500/25',
+        dotColor: 'bg-sky-400',
+        accentClass: 'border-sky-500/25 text-sky-300 bg-sky-500/12',
+        badgeClass: 'bg-sky-500/12 text-sky-300 border-sky-500/25',
         matches: (l) => l.stage === 'Fourth Follow-up',
       },
     ],
@@ -222,8 +222,8 @@ const MAIN_COLUMNS: MainColumnConfig[] = [
     title: 'Call on Custom',
     boardTitle: 'Call on Custom Date Board',
     description: 'Scheduled call date -> Follow-up 1 (+3d) -> Follow-up 2 (+2d) -> +2d wait before Redundant',
-    accent: 'border-purple-500/30 text-purple-700 dark:text-purple-300 bg-purple-500/14',
-    dot: 'bg-purple-500 dark:bg-purple-400',
+    accent: 'border-purple-500/30 text-purple-300 bg-purple-500/14',
+    dot: 'bg-purple-400',
     matchesLead: (l) =>
       l.stage === 'Call on Custom Date' ||
       l.stage === 'Fifth Follow-up' ||
@@ -234,9 +234,9 @@ const MAIN_COLUMNS: MainColumnConfig[] = [
         label: 'Scheduled Call',
         shortLabel: 'Scheduled Call',
         targetStage: 'Call on Custom Date',
-        dotColor: 'bg-purple-500 dark:bg-purple-400',
-        accentClass: 'border-purple-500/25 text-purple-700 dark:text-purple-300 bg-purple-500/12',
-        badgeClass: 'bg-purple-500/12 text-purple-700 dark:text-purple-300 border-purple-500/25',
+        dotColor: 'bg-purple-400',
+        accentClass: 'border-purple-500/25 text-purple-300 bg-purple-500/12',
+        badgeClass: 'bg-purple-500/12 text-purple-300 border-purple-500/25',
         matches: (l) => l.stage === 'Call on Custom Date',
       },
       {
@@ -244,9 +244,9 @@ const MAIN_COLUMNS: MainColumnConfig[] = [
         label: 'Follow-up 1 (+3d)',
         shortLabel: 'Follow-up 1 (+3d)',
         targetStage: 'Fifth Follow-up',
-        dotColor: 'bg-orange-500 dark:bg-orange-400',
-        accentClass: 'border-orange-500/25 text-orange-700 dark:text-orange-300 bg-orange-500/12',
-        badgeClass: 'bg-orange-500/12 text-orange-700 dark:text-orange-300 border-orange-500/25',
+        dotColor: 'bg-orange-400',
+        accentClass: 'border-orange-500/25 text-orange-300 bg-orange-500/12',
+        badgeClass: 'bg-orange-500/12 text-orange-300 border-orange-500/25',
         matches: (l) => l.stage === 'Fifth Follow-up',
       },
       {
@@ -254,9 +254,9 @@ const MAIN_COLUMNS: MainColumnConfig[] = [
         label: 'Follow-up 2 (+2d)',
         shortLabel: 'Follow-up 2 (+2d)',
         targetStage: 'Sixth Follow-up',
-        dotColor: 'bg-violet-500 dark:bg-violet-400',
-        accentClass: 'border-violet-500/25 text-violet-700 dark:text-violet-300 bg-violet-500/12',
-        badgeClass: 'bg-violet-500/12 text-violet-700 dark:text-violet-300 border-violet-500/25',
+        dotColor: 'bg-violet-400',
+        accentClass: 'border-violet-500/25 text-violet-300 bg-violet-500/12',
+        badgeClass: 'bg-violet-500/12 text-violet-300 border-violet-500/25',
         matches: (l) => l.stage === 'Sixth Follow-up',
       },
     ],
@@ -266,8 +266,8 @@ const MAIN_COLUMNS: MainColumnConfig[] = [
     title: 'Converted',
     boardTitle: 'Converted (Won) Board',
     description: 'Successfully converted & onboarded clients',
-    accent: 'border-emerald-500/35 text-emerald-700 dark:text-emerald-400 bg-emerald-500/15',
-    dot: 'bg-emerald-500 dark:bg-emerald-400',
+    accent: 'border-emerald-500/35 text-emerald-400 bg-emerald-500/15',
+    dot: 'bg-emerald-400',
     matchesLead: (l) => l.stage === 'Converted',
     subStages: [],
   },
@@ -276,7 +276,7 @@ const MAIN_COLUMNS: MainColumnConfig[] = [
     title: 'Redundant',
     boardTitle: 'Redundant Leads Board',
     description: 'Leads manually moved to Redundant after completing follow-up sequences',
-    accent: 'border-slate-500/25 text-slate-600 dark:text-slate-400 bg-slate-500/10',
+    accent: 'border-slate-500/25 text-slate-400 bg-slate-500/10',
     dot: 'bg-slate-400',
     matchesLead: (l) => l.stage === 'Redundant',
     subStages: [],
@@ -464,9 +464,9 @@ export const KanbanView: React.FC<KanbanViewProps> = ({
       >
         {/* Card Top: Drag handle, Name & Sub-stage badge */}
         <div className="flex items-start justify-between gap-1.5 mb-2">
-          <div className="flex items-center gap-1.5 min-w-0">
-            <GripVertical className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 shrink-0 group-hover:text-slate-600 dark:group-hover:text-slate-300" />
-            <h4 className="text-xs font-bold text-slate-900 dark:text-white truncate">{lead.name}</h4>
+          <div className="flex items-center gap-1 min-w-0">
+            <GripVertical className="w-3.5 h-3.5 text-slate-500 shrink-0 group-hover:text-slate-300" />
+            <h4 className="text-xs font-bold text-white truncate">{lead.name}</h4>
           </div>
           {subBadge && (
             <span
@@ -478,19 +478,19 @@ export const KanbanView: React.FC<KanbanViewProps> = ({
         </div>
 
         {/* Phone & WhatsApp Quick Access */}
-        <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 mb-2 font-mono">
+        <div className="flex items-center justify-between gap-2 text-[11px] text-slate-400 mb-2 font-mono">
           <a
             href={`tel:${lead.phone.replace(/\s+/g, '')}`}
-            className="hover:text-blue-600 dark:hover:text-blue-400 flex items-center gap-1 truncate"
+            className="hover:text-blue-400 flex items-center gap-1 truncate motion-interactive"
             title="Call"
           >
-            <Phone className="w-3 h-3 text-slate-400 shrink-0" />
+            <Phone className="w-3 h-3 shrink-0" />
             <span className="truncate">{lead.phone}</span>
           </a>
           <a
             href={waUrl}
             {...getWhatsAppLinkProps()}
-            className="text-emerald-700 dark:text-emerald-400 hover:text-emerald-600 dark:hover:text-emerald-300 px-2 py-0.5 rounded-full bg-emerald-500/12 border border-emerald-500/25 flex items-center gap-1 motion-interactive cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1 bg-emerald-500/12 text-emerald-400 hover:text-emerald-300 hover:bg-emerald-500/20 px-2 py-0.5 rounded-full border border-emerald-500/25 motion-interactive cursor-pointer shrink-0"
             title="Open directly in WhatsApp Business"
           >
             <MessageSquare className="w-2.5 h-2.5 fill-current" />
@@ -499,32 +499,32 @@ export const KanbanView: React.FC<KanbanViewProps> = ({
         </div>
 
         {/* Venue & Source Tags */}
-        <div className="flex flex-wrap gap-1 mb-2.5">
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] bg-slate-900/[0.045] dark:bg-white/[0.05] text-slate-700 dark:text-slate-300 truncate max-w-full">
-            <MapPin className="w-2.5 h-2.5 text-blue-600 dark:text-blue-400 shrink-0" />
-            <span className="truncate">{lead.venue}</span>
+        <div className="flex flex-wrap items-center gap-1.5 mb-2.5">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] bg-white/[0.05] text-slate-300 max-w-full">
+            <MapPin className="w-2.5 h-2.5 text-blue-400 shrink-0" />
+            <span className="truncate">{lead.venue || '—'}</span>
           </span>
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 truncate max-w-full">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] bg-indigo-500/10 text-indigo-300 max-w-full">
             <Tag className="w-2.5 h-2.5 shrink-0" />
             <span className="truncate">{lead.leadSource}</span>
           </span>
         </div>
 
         {/* Next Action Note Preview */}
-        <div className="p-2.5 rounded-xl glass-well mb-2.5 text-[11px] text-slate-700 dark:text-slate-300 line-clamp-2 leading-relaxed">
+        <div className="p-2.5 rounded-xl glass-well border mb-2.5 text-[11px] text-slate-300 line-clamp-2 leading-relaxed">
           {lead.nextActionNote}
         </div>
 
         {/* Due Date Urgency & Card Controls */}
-        <div className="space-y-2 pt-2 border-t border-slate-900/[0.05] dark:border-white/[0.05]">
+        <div className="space-y-2 pt-2 border-t border-white/[0.05]">
           <div className="flex items-center justify-between gap-1">
             <span
-              className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold tracking-wider uppercase border ${
+              className={`px-2 py-0.5 rounded-full border text-[10px] font-mono font-bold tracking-wider uppercase ${
                 urgency.status === 'overdue'
-                  ? 'bg-rose-500/12 text-rose-700 dark:text-rose-400 border-rose-500/25'
+                  ? 'bg-rose-500/12 text-rose-400 border-rose-500/25'
                   : urgency.status === 'today'
-                  ? 'bg-amber-500/12 text-amber-700 dark:text-amber-400 border-amber-500/25 animate-pulse'
-                  : 'bg-blue-500/10 text-blue-700 dark:text-blue-300 border-blue-500/20'
+                  ? 'bg-amber-500/12 text-amber-400 border-amber-500/25'
+                  : 'bg-blue-500/10 text-blue-300 border-blue-500/20'
               }`}
             >
               {urgency.text}
@@ -533,14 +533,14 @@ export const KanbanView: React.FC<KanbanViewProps> = ({
             <div className="flex items-center gap-1">
               <button
                 onClick={() => onEditLead(lead)}
-                className="p-1 text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 rounded-full motion-press cursor-pointer"
+                className="p-1 text-slate-400 hover:text-blue-400 rounded-full motion-press cursor-pointer"
                 title="Edit"
               >
                 <Edit2 className="w-3 h-3" />
               </button>
               <button
                 onClick={() => onRequestDelete(lead)}
-                className="p-1 text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 rounded-full motion-press cursor-pointer"
+                className="p-1 text-slate-400 hover:text-rose-400 rounded-full motion-press cursor-pointer"
                 title="Delete"
               >
                 <Trash2 className="w-3 h-3" />
@@ -567,31 +567,31 @@ export const KanbanView: React.FC<KanbanViewProps> = ({
                   }
                 }
               }}
-              className="flex-1 min-w-[115px] text-[10px] py-1 px-2 glass-well border text-slate-800 dark:text-slate-200 rounded-full focus:border-blue-400 cursor-pointer"
+              className="flex-1 min-w-[115px] text-[10px] py-1 px-2 glass-well border text-slate-200 rounded-full focus:border-blue-400 cursor-pointer"
               title="Move to Stage / Sub-stage"
             >
-              <optgroup label="Inquired" className="bg-white text-slate-900 dark:bg-[#0f1b35] dark:text-white">
+              <optgroup label="Inquired" className="bg-[#0f1b35] text-white">
                 <option value="Inquired::1">Inquired ▸ 1st Follow-up (+3d)</option>
                 <option value="Inquired::2">Inquired ▸ 2nd Follow-up (+2d)</option>
                 <option value="Inquired::3">Inquired ▸ 3rd Follow-up (+2d)</option>
                 <option value="Inquired::4">Inquired ▸ Awaiting Redundant</option>
               </optgroup>
-              <optgroup label="1st Trial" className="bg-white text-slate-900 dark:bg-[#0f1b35] dark:text-white">
+              <optgroup label="1st Trial" className="bg-[#0f1b35] text-white">
                 <option value="Trial">Trial ▸ 1st Trial Session</option>
                 <option value="First Follow-up">Trial ▸ 1st Follow-up (+1d)</option>
                 <option value="Second Follow-up">Trial ▸ 2nd Follow-up (+2d)</option>
               </optgroup>
-              <optgroup label="2nd Trial" className="bg-white text-slate-900 dark:bg-[#0f1b35] dark:text-white">
+              <optgroup label="2nd Trial" className="bg-[#0f1b35] text-white">
                 <option value="Second Trial">2nd Trial ▸ 2nd Trial Session</option>
                 <option value="Third Follow-up">2nd Trial ▸ 3rd Follow-up (+1d)</option>
                 <option value="Fourth Follow-up">2nd Trial ▸ 4th Follow-up (+1d)</option>
               </optgroup>
-              <optgroup label="Call on Custom" className="bg-white text-slate-900 dark:bg-[#0f1b35] dark:text-white">
+              <optgroup label="Call on Custom" className="bg-[#0f1b35] text-white">
                 <option value="Call on Custom Date">Custom Call ▸ Scheduled Call</option>
                 <option value="Fifth Follow-up">Custom Call ▸ Follow-up 1 (+3d)</option>
                 <option value="Sixth Follow-up">Custom Call ▸ Follow-up 2 (+2d)</option>
               </optgroup>
-              <optgroup label="Outcome" className="bg-white text-slate-900 dark:bg-[#0f1b35] dark:text-white">
+              <optgroup label="Outcome" className="bg-[#0f1b35] text-white">
                 <option value="Converted">Converted</option>
                 <option value="Redundant">Redundant</option>
               </optgroup>
@@ -600,7 +600,7 @@ export const KanbanView: React.FC<KanbanViewProps> = ({
             {actionLabel && (
               <button
                 onClick={() => markActionDone(lead.id)}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-emerald-500/12 hover:bg-emerald-500/22 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 motion-interactive cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-emerald-500/12 hover:bg-emerald-500/22 text-emerald-300 border border-emerald-500/25 motion-interactive cursor-pointer"
                 title="Mark current step done & schedule next follow-up"
               >
                 <Check className="w-3 h-3" />
@@ -612,14 +612,14 @@ export const KanbanView: React.FC<KanbanViewProps> = ({
               <>
                 <button
                   onClick={() => setReturnLead(lead)}
-                  className="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-500/25 hover:bg-blue-500/25 motion-interactive cursor-pointer"
+                  className="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-blue-500/15 text-blue-300 border border-blue-500/25 hover:bg-blue-500/25 motion-interactive cursor-pointer"
                   title="Call finished: Add client back to pipeline"
                 >
                   Pipeline ➔
                 </button>
                 <button
                   onClick={() => setSchedulingLead(lead)}
-                  className="p-1 text-violet-700 dark:text-violet-400 hover:text-violet-600 dark:hover:text-violet-300 bg-violet-500/10 hover:bg-violet-500/20 rounded-full border border-violet-500/20 motion-press cursor-pointer"
+                  className="p-1 rounded-full text-violet-400 hover:text-violet-300 bg-violet-500/10 hover:bg-violet-500/20 border border-violet-500/20 motion-press cursor-pointer"
                   title="Reschedule Custom Call Date"
                 >
                   <Calendar className="w-3 h-3" />
@@ -630,7 +630,7 @@ export const KanbanView: React.FC<KanbanViewProps> = ({
             {showManualRedundant && (
               <button
                 onClick={() => changeStage(lead.id, 'Redundant')}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/25 hover:bg-rose-500/25 motion-interactive cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/25 hover:bg-rose-500/25 motion-interactive cursor-pointer"
                 title="Manually push lead to Redundant stage"
               >
                 <ArrowRight className="w-3 h-3" />
@@ -643,7 +643,7 @@ export const KanbanView: React.FC<KanbanViewProps> = ({
     );
   };
 
-  // Renders a dedicated horizontal Kanban board for one main stage (its follow-ups as side-by-side columns)
+  // Renders a dedicated horizontal Kanban board for one main stage
   const renderDedicatedStageBoard = (col: MainColumnConfig) => {
     const boardLeads = leads.filter(col.matchesLead);
     const isConverted = col.id === 'Converted';
@@ -655,32 +655,30 @@ export const KanbanView: React.FC<KanbanViewProps> = ({
         className="rounded-3xl glass-panel border p-4 space-y-3"
       >
         {/* Board Title Strip */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-900/[0.06] dark:border-white/[0.07]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-white/[0.07]">
           <div className="flex items-center gap-2.5">
             <span className={`w-3 h-3 rounded-full shrink-0 ${col.dot}`} />
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white tracking-wide">{col.boardTitle}</h3>
-                <span
-                  className={`px-2 py-0.5 rounded-full text-[11px] font-mono font-bold border ${col.accent}`}
-                >
+                <h3 className="text-sm font-bold text-white tracking-wide">{col.boardTitle}</h3>
+                <span className={`px-2 py-0.5 rounded-full text-[11px] font-mono border ${col.accent}`}>
                   {boardLeads.length} leads
                 </span>
               </div>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">{col.description}</p>
+              <p className="text-[11px] text-slate-400 mt-0.5">{col.description}</p>
             </div>
           </div>
 
           <button
             onClick={() => onOpenAddModalWithStage(col.id)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-blue-500/15 hover:bg-blue-500/25 text-blue-700 dark:text-blue-200 border border-blue-400/30 glass-bevel motion-interactive cursor-pointer self-start sm:self-auto"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-blue-500/15 hover:bg-blue-500/25 text-blue-200 border border-blue-400/30 glass-bevel motion-interactive cursor-pointer self-start sm:self-auto"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add Lead to {col.title}</span>
           </button>
         </div>
 
-        {/* Dedicated Board Columns */}
+        {/* Dedicated Columns */}
         {col.subStages.length > 0 ? (
           <div className="overflow-x-auto pb-2 scrollbar-thin">
             <div className="grid grid-cols-1 md:grid-cols-3 lg:flex gap-4 items-start">
@@ -697,21 +695,17 @@ export const KanbanView: React.FC<KanbanViewProps> = ({
                       if (dragOverTarget === `board-sub-${sub.id}`) setDragOverTarget(null);
                     }}
                     onDrop={(e) => handleDropOnSubStage(e, sub)}
-                    className={`w-full lg:w-[300px] lg:shrink-0 rounded-3xl border glass-panel flex flex-col transition-opacity duration-150 ${
-                      isTarget
-                        ? 'ring-2 ring-blue-400/80 border-blue-400'
-                        : ''
+                    className={`w-full lg:w-[300px] lg:shrink-0 rounded-3xl glass-well border flex flex-col transition-opacity duration-150 ${
+                      isTarget ? 'ring-2 ring-blue-400/80 border-blue-400' : ''
                     }`}
                   >
                     {/* Follow-up Column Header */}
-                    <div className="p-3.5 border-b border-slate-900/[0.06] dark:border-white/[0.07] flex items-center justify-between">
+                    <div className="p-3.5 border-b border-white/[0.07] flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2 min-w-0">
                         <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${sub.dotColor}`} />
-                        <h4 className="text-xs font-bold text-slate-900 dark:text-white truncate">{sub.label}</h4>
+                        <h4 className="text-xs font-bold text-white truncate">{sub.label}</h4>
                       </div>
-                      <span
-                        className={`px-2 py-0.5 rounded-full text-[11px] font-mono font-bold border ${sub.badgeClass}`}
-                      >
+                      <span className={`px-2 py-0.5 rounded-full text-[11px] font-mono border shrink-0 ${sub.badgeClass}`}>
                         {subLeads.length}
                       </span>
                     </div>
@@ -720,7 +714,9 @@ export const KanbanView: React.FC<KanbanViewProps> = ({
                     <div className="p-2.5 space-y-2.5 min-h-[260px]">
                       {subLeads.length === 0 ? (
                         <div className="h-28 border border-dashed glass-dropzone rounded-2xl flex items-center justify-center text-center p-3">
-                          <p className="text-[11px] text-slate-500">Drop leads into {sub.shortLabel}</p>
+                          <p className="text-[11px] text-slate-500">
+                            Drop leads into {sub.shortLabel}
+                          </p>
                         </div>
                       ) : (
                         subLeads.map((lead) => renderLeadCard(lead, isConverted, false))
@@ -738,7 +734,7 @@ export const KanbanView: React.FC<KanbanViewProps> = ({
               if (dragOverTarget === `board-terminal-${col.id}`) setDragOverTarget(null);
             }}
             onDrop={(e) => handleDropOnMainColumn(e, col)}
-            className={`rounded-3xl border p-3 min-h-[220px] transition-opacity duration-150 ${
+            className={`rounded-3xl p-3 min-h-[220px] border transition-opacity duration-150 ${
               isConverted
                 ? 'glass-panel-emerald border-emerald-400/30'
                 : isRedundant
@@ -770,11 +766,11 @@ export const KanbanView: React.FC<KanbanViewProps> = ({
             onClick={() => setSelectedBoard('main')}
             className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold motion-interactive cursor-pointer ${
               selectedBoard === 'main'
-                ? 'glass-segment-active text-slate-900 dark:text-white'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                ? 'glass-segment-active text-white'
+                : 'text-slate-400 hover:text-white'
             }`}
           >
-            <Columns className={`w-3.5 h-3.5 ${selectedBoard === 'main' ? 'text-blue-600 dark:text-blue-400' : ''}`} />
+            <Columns className={`w-3.5 h-3.5 ${selectedBoard === 'main' ? 'text-blue-400' : ''}`} />
             <span>Main Board (6 Stages)</span>
           </button>
 
@@ -782,16 +778,16 @@ export const KanbanView: React.FC<KanbanViewProps> = ({
             onClick={() => setSelectedBoard('all-boards')}
             className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold motion-interactive cursor-pointer ${
               selectedBoard === 'all-boards'
-                ? 'glass-segment-active text-slate-900 dark:text-white'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                ? 'glass-segment-active text-white'
+                : 'text-slate-400 hover:text-white'
             }`}
           >
-            <Layers className={`w-3.5 h-3.5 ${selectedBoard === 'all-boards' ? 'text-indigo-600 dark:text-indigo-400' : ''}`} />
+            <Layers className={`w-3.5 h-3.5 ${selectedBoard === 'all-boards' ? 'text-indigo-400' : ''}`} />
             <span>All Stage Boards</span>
           </button>
         </div>
 
-        <div className="h-5 w-px bg-slate-900/10 dark:bg-white/[0.08] mx-1 hidden sm:block" />
+        <div className="h-5 w-px bg-white/[0.08] mx-1 hidden sm:block" />
 
         <div className="flex items-center gap-1 flex-wrap">
           {MAIN_COLUMNS.map((col) => {
@@ -803,8 +799,8 @@ export const KanbanView: React.FC<KanbanViewProps> = ({
                 onClick={() => setSelectedBoard(col.id)}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold motion-interactive cursor-pointer border ${
                   isActive
-                    ? `${col.accent}`
-                    : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-900/[0.04] dark:hover:bg-white/[0.06]'
+                    ? col.accent
+                    : 'border-transparent text-slate-400 hover:text-white hover:bg-white/[0.06]'
                 }`}
                 title={`Open dedicated Kanban board for ${col.title}`}
               >
@@ -854,7 +850,7 @@ export const KanbanView: React.FC<KanbanViewProps> = ({
                       } ${isMainTarget ? 'ring-2 ring-blue-400/80' : ''}`}
                     >
                       {/* Main Stage Header */}
-                      <div className="p-3.5 border-b border-slate-900/[0.06] dark:border-white/[0.07] space-y-2.5">
+                      <div className="p-3.5 border-b border-white/[0.07] space-y-2.5">
                         <div className="flex items-center justify-between gap-1">
                           <button
                             type="button"
@@ -863,21 +859,19 @@ export const KanbanView: React.FC<KanbanViewProps> = ({
                             title={`Open separate ${col.title} Kanban board`}
                           >
                             <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${col.dot}`} />
-                            <h3 className="text-xs font-bold text-slate-900 dark:text-white tracking-wide truncate">
+                            <h3 className="text-xs font-bold text-white tracking-wide truncate">
                               {col.title}
                             </h3>
-                            <ExternalLink className="w-3 h-3 text-slate-400 shrink-0" />
+                            <ExternalLink className="w-3 h-3 text-slate-500 shrink-0" />
                           </button>
 
                           <div className="flex items-center gap-1 shrink-0">
-                            <span
-                              className={`px-2 py-0.5 rounded-full text-[11px] font-mono font-bold border ${col.accent}`}
-                            >
+                            <span className={`px-2 py-0.5 rounded-full text-[11px] font-mono border ${col.accent}`}>
                               {allStageLeads.length}
                             </span>
                             <button
                               onClick={() => onOpenAddModalWithStage(col.id)}
-                              className="p-1 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-full hover:bg-slate-900/[0.06] dark:hover:bg-white/[0.08] motion-press cursor-pointer"
+                              className="p-1 text-slate-400 hover:text-white hover:bg-white/[0.08] rounded-full motion-press cursor-pointer"
                               title={`Add Lead in ${col.title}`}
                             >
                               <Plus className="w-3.5 h-3.5" />
@@ -897,14 +891,16 @@ export const KanbanView: React.FC<KanbanViewProps> = ({
                                   [col.id]: e.target.value,
                                 }))
                               }
-                              className="w-full pl-7 pr-2 py-1 text-[11px] glass-well border text-slate-800 dark:text-slate-200 rounded-full focus:border-blue-400 cursor-pointer"
-                              title={`Filter ${col.title} follow-ups`}
+                              className="w-full pl-7 pr-2 py-1 rounded-full glass-well border text-[11px] text-slate-200 focus:border-blue-400 cursor-pointer"
+                              title="Filter follow-ups"
                             >
-                              <option value="all" className="bg-white text-slate-900 dark:bg-[#0f1b35] dark:text-white">All Follow-ups ({allStageLeads.length})</option>
+                              <option value="all" className="bg-[#0f1b35] text-white">
+                                All Follow-ups ({allStageLeads.length})
+                              </option>
                               {col.subStages.map((sub) => {
                                 const count = allStageLeads.filter(sub.matches).length;
                                 return (
-                                  <option key={sub.id} value={sub.id} className="bg-white text-slate-900 dark:bg-[#0f1b35] dark:text-white">
+                                  <option key={sub.id} value={sub.id} className="bg-[#0f1b35] text-white">
                                     {sub.label} ({count})
                                   </option>
                                 );
@@ -931,7 +927,7 @@ export const KanbanView: React.FC<KanbanViewProps> = ({
             </div>
           )}
 
-          {/* View 2: All Separate Stage Kanban Boards Stacked */}
+          {/* View 2: All Separate Boards Stacked */}
           {selectedBoard === 'all-boards' && (
             <div className="space-y-6">
               {MAIN_COLUMNS.map((col) => renderDedicatedStageBoard(col))}

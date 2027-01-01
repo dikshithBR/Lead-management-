@@ -80,8 +80,7 @@ export const DashboardTableSkeleton: React.FC<{ rows?: number }> = ({ rows = 5 }
  * Skeleton columns matching KanbanView's 6-stage board geometry.
  */
 export const KanbanBoardSkeleton: React.FC = () => {
-  const columnCardCounts = [3, 2, 2, 2, 1, 1];
-
+  const columnCardCounts = [3, 2, 1, 1];
   return (
     <div className="overflow-x-auto pb-4 scrollbar-thin" aria-hidden="true">
       <div className="flex gap-4 min-w-[1680px] items-start">
@@ -90,7 +89,7 @@ export const KanbanBoardSkeleton: React.FC = () => {
             key={`kanban-skel-col-${colIdx}`}
             className="w-[272px] shrink-0 rounded-3xl border glass-panel flex flex-col"
           >
-            <div className="p-3.5 border-b border-slate-900/[0.06] dark:border-white/[0.06] space-y-2">
+            <div className="p-3.5 border-b border-white/[0.06] space-y-2">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <div className="w-2.5 h-2.5 rounded-full skeleton-shimmer" />
@@ -100,7 +99,6 @@ export const KanbanBoardSkeleton: React.FC = () => {
               </div>
               {colIdx < 4 && <div className="h-7 w-full rounded-xl skeleton-shimmer" />}
             </div>
-
             <div className="p-2.5 space-y-2.5 min-h-[500px]">
               {Array.from({ length: cardCount }).map((__, cardIdx) => (
                 <div
@@ -111,21 +109,17 @@ export const KanbanBoardSkeleton: React.FC = () => {
                     <div className="h-3.5 w-28 rounded-md skeleton-shimmer" />
                     <div className="h-4 w-16 rounded-full skeleton-shimmer" />
                   </div>
-                  <div className="flex items-center justify-between">
-                    <div className="h-3 w-24 rounded skeleton-shimmer" />
+                  <div className="h-3 w-20 rounded-md skeleton-shimmer" />
+                  <div className="flex items-center gap-1.5">
+                    <div className="h-5 w-20 rounded-full skeleton-shimmer" />
                     <div className="h-5 w-16 rounded-full skeleton-shimmer" />
                   </div>
-                  <div className="flex gap-1.5">
-                    <div className="h-4 w-16 rounded-full skeleton-shimmer" />
-                    <div className="h-4 w-20 rounded-full skeleton-shimmer" />
-                  </div>
-                  <div className="h-9 w-full rounded-xl skeleton-shimmer" />
-                  <div className="flex items-center justify-between pt-1.5 border-t border-slate-900/[0.05] dark:border-white/[0.04]">
-                    <div className="h-4 w-16 rounded-full skeleton-shimmer" />
-                    <div className="flex gap-1">
-                      <div className="w-5 h-5 rounded-full skeleton-shimmer" />
-                      <div className="w-5 h-5 rounded-full skeleton-shimmer" />
+                  <div className="h-9 pt-1.5 border-t border-white/[0.04] flex items-center justify-between">
+                    <div className="flex items-center gap-1">
+                      <div className="w-5 h-5 rounded-md skeleton-shimmer" />
+                      <div className="w-5 h-5 rounded-md skeleton-shimmer" />
                     </div>
+                    <div className="h-6 w-20 rounded-full skeleton-shimmer" />
                   </div>
                 </div>
               ))}
@@ -164,7 +158,7 @@ export const ActionsTodaySkeleton: React.FC<{ cards?: number }> = ({ cards = 3 }
               <div className="h-14 w-full rounded-2xl skeleton-shimmer" />
             </div>
 
-            <div className="flex flex-wrap lg:flex-col items-center lg:items-end gap-2 shrink-0 border-t lg:border-t-0 lg:border-l border-slate-900/[0.06] dark:border-white/[0.06] pt-3 lg:pt-0 lg:pl-4">
+            <div className="flex flex-wrap lg:flex-col items-center lg:items-end gap-2 shrink-0 border-t lg:border-t-0 lg:border-l border-white/[0.06] pt-3 lg:pt-0 lg:pl-4">
               <div className="flex items-center gap-1.5">
                 <div className="h-8 w-36 rounded-full skeleton-shimmer" />
                 <div className="h-8 w-28 rounded-full skeleton-shimmer" />
