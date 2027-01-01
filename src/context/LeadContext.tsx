@@ -32,6 +32,11 @@ interface ToastMessage {
   message: string;
 }
 
+export interface PendingCloseLead {
+  lead: Lead;
+  targetStage: 'Converted' | 'Redundant';
+}
+
 interface LeadContextType {
   leads: Lead[];
   isCloudConnected: boolean;
@@ -47,13 +52,23 @@ interface LeadContextType {
   addLead: (lead: Omit<Lead, 'id' | 'createdAt' | 'updatedAt' | 'ownerId'>) => Promise<string>;
   updateLead: (id: string, updates: Partial<Lead>) => Promise<void>;
   deleteLead: (id: string) => Promise<void>;
-  clearAllLeads: () => Promise<void>;
+  clearAllLeads: ( ) => Promise<void>;
 
   // Fast Actions
   markActionDone: (id: string) => Promise<void>;
   rescheduleLead: (id: string, daysOffset: number) => Promise<void>;
-  changeStage: (id: string, newStage: PipelineStage, extraUpdates?: Partial<Lead>) => Promise<void>;
+  changeStage: (
+    id: string,
+    newStage: PipelineStage,
+    extraUpdates?: Partial<Lead>,
+    options?: { skipClosePrompt?: boolean }
+  ) => Promise<void>;
   advanceToNextStage: (id: string) => Promise<void>;
+
+  // Closing details prompt (Converted / Redundant)
+  pendingCloseLead: PendingCloseLead | null;
+  confirmPendingClose: (details?: { leadSource?: string; venue?: string; nextActionNote?: string }) => Promise<void>;
+  cancelPendingClose: () => void;
 
   // Cloud Sync
   syncNow: () => Promise<void>;
@@ -136,6 +151,7 @@ export const LeadProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const [isCloudConnected, setIsCloudConnected] = useState<boolean>(false);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
+  const [pendingCloseLead, setPendingCloseLead] = useState<PendingCloseLead | null>(null);
 
   const removeToast = useCallback((id: string) => {
     setToasts((prev) => prev.filter((t) => t.id !== id));
@@ -305,6 +321,15 @@ export const LeadProvider: React.FC<{ children: React.ReactNode }> = ({ children
       isCompletedToday: false,
     };
 
+    if (initialStage === 'Converted') {
+      confetti({
+        particleCount: 100,
+        spread: 70,
+        origin: { y: 0.6 },
+        colors: ['#10b981', '#0ea5e9', '#38bdf8', '#fbbf24', '#34d399'],
+      });
+    }
+
     // Optimistic update
     const updated = [newLead, ...leads];
     setLeads(updated);
@@ -354,9 +379,24 @@ export const LeadProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   // Change Stage with automated workflow rule calculation
-  const changeStage = async (id: string, newStage: PipelineStage, extraUpdates?: Partial<Lead>) => {
+  const changeStage = async (
+    id: string,
+    newStage: PipelineStage,
+    extraUpdates?: Partial<Lead>,
+    options?: { skipClosePrompt?: boolean }
+  ) => {
     const current = leads.find((l) => l.id === id);
     if (!current) return;
+
+    // Intercept moves to Converted / Redundant so user can confirm/add Source & Venue
+    if (
+      (newStage === 'Converted' || newStage === 'Redundant') &&
+      newStage !== current.stage &&
+      !options?.skipClosePrompt
+    ) {
+      setPendingCloseLead({ lead: current, targetStage: newStage });
+      return;
+    }
 
     const today = getTodayDateString();
     const isInquiryTarget = newStage === 'Inquired' || newStage === 'Completed';
@@ -389,6 +429,27 @@ export const LeadProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     await updateLead(id, { stage: newStage, ...autoUpdates, ...extraUpdates });
     showToast('info', 'Stage Updated', `Moved ${current.name} to "${newStage}".`);
+  };
+
+  const confirmPendingClose = async (details?: {
+    leadSource?: string;
+    venue?: string;
+    nextActionNote?: string;
+  }) => {
+    if (!pendingCloseLead) return;
+    const { lead, targetStage } = pendingCloseLead;
+    const extraUpdates: Partial<Lead> = {};
+    if (details?.leadSource !== undefined) extraUpdates.leadSource = details.leadSource;
+    if (details?.venue !== undefined) extraUpdates.venue = details.venue;
+    if (details?.nextActionNote && details.nextActionNote.trim()) {
+      extraUpdates.nextActionNote = details.nextActionNote.trim();
+    }
+    setPendingCloseLead(null);
+    await changeStage(lead.id, targetStage, extraUpdates, { skipClosePrompt: true });
+  };
+
+  const cancelPendingClose = () => {
+    setPendingCloseLead(null);
   };
 
   // 1-Click Advance to Next Stage according to enforced progression
@@ -818,6 +879,9 @@ export const LeadProvider: React.FC<{ children: React.ReactNode }> = ({ children
         rescheduleLead,
         changeStage,
         advanceToNextStage,
+        pendingCloseLead,
+        confirmPendingClose,
+        cancelPendingClose,
         addCustomSource,
         addCustomVenue,
         syncNow,

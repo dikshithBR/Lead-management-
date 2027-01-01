@@ -7,6 +7,7 @@ import { KanbanView } from './components/KanbanView';
 import { ActionsTodayView } from './components/ActionsTodayView';
 import { LeadModal } from './components/LeadModal';
 import { DeleteConfirmModal } from './components/DeleteConfirmModal';
+import { CloseLeadModal } from './components/CloseLeadModal';
 import { NotificationToast } from './components/NotificationToast';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { Lead, PipelineStage } from './types/lead';
@@ -96,6 +97,8 @@ const MainApp: React.FC = () => {
         onClose={() => setLeadToDelete(null)}
         onConfirm={handleConfirmDelete}
       />
+
+      <CloseLeadModal />
 
       <NotificationToast />
 
