@@ -1,7 +1,8 @@
 import React, { useState, useMemo } from 'react';
 import {
   Search,
-  Filter,
+  ArrowDownWideNarrow,
+  ArrowUpNarrowWide,
   Download,
   X,
   Phone,
@@ -15,7 +16,7 @@ import {
   Plus,
   ArrowRight,
 } from 'lucide-react';
-import { Lead, PipelineStage, ALL_STAGES, UrgencyStatus } from '../types/lead';
+import { Lead, PipelineStage, ALL_STAGES } from '../types/lead';
 import { useLeadContext } from '../context/LeadContext';
 import {
   formatDueDateLabel,
@@ -39,59 +40,36 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   onRequestDelete,
   onOpenAddModal,
 }) => {
-  const { leads, isCloudConnected, allSources, allVenues, changeStage, advanceToNextStage, rescheduleLead } = useLeadContext();
+  const { leads, isCloudConnected, changeStage, advanceToNextStage, rescheduleLead } = useLeadContext();
   const showSkeleton = useInitialSkeleton(leads.length, isCloudConnected);
 
   const [searchQuery, setSearchQuery] = useState('');
-  const [stageFilter, setStageFilter] = useState<PipelineStage | 'all'>('all');
-  const [sourceFilter, setSourceFilter] = useState<string>('all');
-  const [venueFilter, setVenueFilter] = useState<string>('all');
-  const [urgencyFilter, setUrgencyFilter] = useState<UrgencyStatus | 'all'>('all');
+  const [sortOrder, setSortOrder] = useState<'desc' | 'asc'>('desc');
   const [schedulingLead, setSchedulingLead] = useState<Lead | null>(null);
   const [returnLead, setReturnLead] = useState<Lead | null>(null);
 
-  const hasActiveFilters =
-    searchQuery.trim() !== '' ||
-    stageFilter !== 'all' ||
-    sourceFilter !== 'all' ||
-    venueFilter !== 'all' ||
-    urgencyFilter !== 'all';
-
-  const clearFilters = () => {
-    setSearchQuery('');
-    setStageFilter('all');
-    setSourceFilter('all');
-    setVenueFilter('all');
-    setUrgencyFilter('all');
-  };
-
-  // Filtered Leads
+  // Filtered & Sorted Leads (default: most recently added on top)
   const filteredLeads = useMemo(() => {
     const q = searchQuery.toLowerCase().trim();
-    return leads.filter((lead) => {
-      if (q) {
-        const matchName = lead.name.toLowerCase().includes(q);
-        const matchPhone = lead.phone.toLowerCase().includes(q);
-        const matchVenue = lead.venue.toLowerCase().includes(q);
-        const matchSource = lead.leadSource.toLowerCase().includes(q);
-        const matchNote = lead.nextActionNote.toLowerCase().includes(q);
-        if (!matchName && !matchPhone && !matchVenue && !matchSource && !matchNote) {
-          return false;
-        }
-      }
+    const matched = q
+      ? leads.filter((lead) => {
+          const matchName = lead.name.toLowerCase().includes(q);
+          const matchPhone = lead.phone.toLowerCase().includes(q);
+          const matchVenue = lead.venue.toLowerCase().includes(q);
+          const matchSource = lead.leadSource.toLowerCase().includes(q);
+          const matchNote = lead.nextActionNote.toLowerCase().includes(q);
+          return matchName || matchPhone || matchVenue || matchSource || matchNote;
+        })
+      : [...leads];
 
-      if (stageFilter !== 'all' && lead.stage !== stageFilter) return false;
-      if (sourceFilter !== 'all' && lead.leadSource !== sourceFilter) return false;
-      if (venueFilter !== 'all' && lead.venue !== venueFilter) return false;
-
-      if (urgencyFilter !== 'all') {
-        const { status } = formatDueDateLabel(lead.actionDueDate);
-        if (status !== urgencyFilter) return false;
-      }
-
-      return true;
+    matched.sort((a, b) => {
+      const aTime = Date.parse(a.createdAt) || 0;
+      const bTime = Date.parse(b.createdAt) || 0;
+      return sortOrder === 'desc' ? bTime - aTime : aTime - bTime;
     });
-  }, [leads, searchQuery, stageFilter, sourceFilter, venueFilter, urgencyFilter]);
+
+    return matched;
+  }, [leads, searchQuery, sortOrder]);
 
   const handleExportCSV = () => {
     exportLeadsToCSV(filteredLeads, `leadflow_export_${Date.now()}.csv`);
@@ -176,77 +154,45 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
         </div>
 
-        {/* Filter Dropdowns Strip */}
-        <div className="flex items-center gap-2 flex-wrap pt-2.5 border-t border-white/[0.06]">
-          <div className="flex items-center gap-1.5 text-xs text-slate-400 mr-1">
-            <Filter className="w-3.5 h-3.5" />
-            <span className="font-semibold text-slate-300">Filters:</span>
-          </div>
-
-          {/* Stage Dropdown */}
-          <select
-            value={stageFilter}
-            onChange={(e) => setStageFilter(e.target.value as PipelineStage | 'all')}
-            className="px-3 py-1.5 glass-well border rounded-full text-xs text-slate-200 cursor-pointer focus:border-blue-400"
+        {/* Added Recently Sort Toggle Strip */}
+        <div className="flex items-center justify-between gap-2.5 flex-wrap pt-2.5 border-t border-white/[0.06]">
+          <div
+            className="inline-flex items-center gap-1 p-1 rounded-full glass-segment-track"
+            role="group"
+            aria-label="Sort leads by date added"
           >
-            <option value="all" className="bg-[#0f1b35] text-white">All Stages ({leads.length})</option>
-            {ALL_STAGES.map((s) => (
-              <option key={s} value={s} className="bg-[#0f1b35] text-white">
-                {s} ({leads.filter((l) => l.stage === s).length})
-              </option>
-            ))}
-          </select>
-
-          {/* Source Dropdown */}
-          <select
-            value={sourceFilter}
-            onChange={(e) => setSourceFilter(e.target.value)}
-            className="px-3 py-1.5 glass-well border rounded-full text-xs text-slate-200 cursor-pointer focus:border-blue-400"
-          >
-            <option value="all" className="bg-[#0f1b35] text-white">All Sources</option>
-            {allSources.map((s) => (
-              <option key={s} value={s} className="bg-[#0f1b35] text-white">
-                {s}
-              </option>
-            ))}
-          </select>
-
-          {/* Venue Dropdown */}
-          <select
-            value={venueFilter}
-            onChange={(e) => setVenueFilter(e.target.value)}
-            className="px-3 py-1.5 glass-well border rounded-full text-xs text-slate-200 cursor-pointer focus:border-blue-400"
-          >
-            <option value="all" className="bg-[#0f1b35] text-white">All Venues</option>
-            {allVenues.map((v) => (
-              <option key={v} value={v} className="bg-[#0f1b35] text-white">
-                {v}
-              </option>
-            ))}
-          </select>
-
-          {/* Urgency Filter */}
-          <select
-            value={urgencyFilter}
-            onChange={(e) => setUrgencyFilter(e.target.value as UrgencyStatus | 'all')}
-            className="px-3 py-1.5 glass-well border rounded-full text-xs text-slate-200 cursor-pointer focus:border-blue-400"
-          >
-            <option value="all" className="bg-[#0f1b35] text-white">All Deadlines</option>
-            <option value="overdue" className="bg-[#0f1b35] text-white">Overdue</option>
-            <option value="today" className="bg-[#0f1b35] text-white">Due Today</option>
-            <option value="upcoming" className="bg-[#0f1b35] text-white">Upcoming</option>
-          </select>
-
-          {/* Clear Filters Button */}
-          {hasActiveFilters && (
             <button
-              onClick={clearFilters}
-              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-rose-400 hover:text-rose-300 motion-interactive cursor-pointer"
+              type="button"
+              aria-pressed={sortOrder === 'desc'}
+              onClick={() => setSortOrder('desc')}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 motion-interactive cursor-pointer ${
+                sortOrder === 'desc'
+                  ? 'glass-segment-active text-white'
+                  : 'text-slate-400 hover:text-white'
+              }`}
             >
-              <X className="w-3.5 h-3.5" />
-              <span>Clear Filters</span>
+              <ArrowDownWideNarrow
+                className={`w-3.5 h-3.5 ${sortOrder === 'desc' ? 'text-sky-400' : ''}`}
+              />
+              <span>Newest first</span>
             </button>
-          )}
+
+            <button
+              type="button"
+              aria-pressed={sortOrder === 'asc'}
+              onClick={() => setSortOrder('asc')}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 motion-interactive cursor-pointer ${
+                sortOrder === 'asc'
+                  ? 'glass-segment-active text-white'
+                  : 'text-slate-400 hover:text-white'
+              }`}
+            >
+              <ArrowUpNarrowWide
+                className={`w-3.5 h-3.5 ${sortOrder === 'asc' ? 'text-sky-400' : ''}`}
+              />
+              <span>Oldest first</span>
+            </button>
+          </div>
 
           <div className="ml-auto text-xs text-slate-400 font-mono">
             Showing <span className="font-bold text-white">{filteredLeads.length}</span> of {leads.length} leads
@@ -295,13 +241,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 <tr>
                   <td colSpan={7} className="py-12 text-center text-slate-400">
                     <AlertCircle className="w-8 h-8 text-slate-500 mx-auto mb-2 opacity-60" />
-                    <p className="text-sm font-semibold text-slate-300">No leads match your criteria</p>
-                    <p className="text-xs mt-1">Try clearing filters or searching for another term.</p>
+                    <p className="text-sm font-semibold text-slate-300">No leads match your search</p>
+                    <p className="text-xs mt-1">Try clearing the search or trying another keyword.</p>
                     <button
-                      onClick={clearFilters}
+                      onClick={() => setSearchQuery('')}
                       className="mt-3 px-4 py-1.5 glass-pill-btn border rounded-full text-xs font-semibold text-slate-200 hover:text-white motion-interactive cursor-pointer"
                     >
-                      Reset Filters
+                      Clear Search
                     </button>
                   </td>
                 </tr>
